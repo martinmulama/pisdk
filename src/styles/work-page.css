@@ -1,0 +1,482 @@
+/* Our Work page ----------------------------------------------------------
+ * This page deliberately reuses the homepage's centred editorial canvas,
+ * full lock-up, side navigation, spacing scale, and existing Lora / Montserrat
+ * pair. The artwork follows the supplied composition without introducing a
+ * second visual system. */
+.work-page-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #f3f4ec;
+  isolation: isolate;
+}
+
+/* The home hero is measured to a height-aware editorial canvas. Keep that
+ * same measured content field here, but extend its surface through every
+ * outer layer so its edges never read as vertical divider lines on a wide
+ * viewport. */
+html:has(.work-page-shell),
+body:has(.work-page-shell),
+#root:has(.work-page-shell),
+.work-page-shell,
+.work-page-hero { background-color: #f3f4ec; }
+
+.work-page-shell { width: 100%; min-height: 100svh; }
+
+/* The header lock-up and shared fixed navigation deliberately sit above the
+ * page artwork, exactly as they do on Home. */
+.work-page-hero .brand { z-index: 4; }
+.work-page-hero .desktop-nav { z-index: 5; }
+
+.work-page-hero__canvas {
+  position: relative;
+  width: var(--desktop-canvas-width);
+  min-height: var(--desktop-canvas-height);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.work-page-hero__visuals { position: absolute; inset: 0; pointer-events: none; }
+
+.work-page-hero__visual {
+  position: absolute;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 50%;
+  background: #d8dfca;
+}
+
+.work-page-hero__visual::after {
+  position: absolute;
+  inset: 0;
+  border: min(1.05cqi, 1.2rem) solid var(--work-hero-ring, var(--ring-green));
+  border-radius: inherit;
+  content: '';
+}
+
+.work-page-hero__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-page-hero__visual--builder {
+  --work-hero-ring: var(--ring-warm);
+  top: min(12.1cqi, 11.5rem);
+  left: min(42cqi, 49.75rem);
+  width: min(24.3cqi, 28.8rem);
+  aspect-ratio: 1;
+}
+
+.work-page-hero__visual--materials {
+  top: min(6.75cqi, 6.4rem);
+  left: min(63cqi, 74.5rem);
+  width: min(18.8cqi, 22.3rem);
+  aspect-ratio: 1;
+}
+
+.work-page-hero__visual--community {
+  top: min(31cqi, 36.7rem);
+  left: min(34.1cqi, 40.35rem);
+  width: min(16.3cqi, 19.3rem);
+  aspect-ratio: 1;
+}
+
+.work-page-hero__mission {
+  position: absolute;
+  z-index: 2;
+  top: min(37.1cqi, 43.9rem);
+  left: min(59.8cqi, 70.8rem);
+  display: grid;
+  grid-template-columns: 1px minmax(0, 1fr);
+  width: min(29cqi, 34.3rem);
+  column-gap: clamp(1rem, 1.6cqi, 2rem);
+}
+
+.work-page-hero__mission > span { background: rgb(36 28 20 / .48); }
+
+.work-page-hero__mission p {
+  margin: 0;
+  color: #241c14;
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(.9rem, 1.28cqi, 1.45rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.54;
+}
+
+@media (min-width: 1101px) {
+  .work-page-hero__canvas {
+    width: var(--desktop-section-inline);
+    min-height: max(var(--desktop-section-block), 100svh);
+  }
+}
+
+@media (max-width: 1100px) {
+  .work-page-hero { overflow: hidden; }
+  .work-page-hero__canvas { width: 100%; min-height: 100svh; padding: 26px 28px 58px; }
+
+  .work-page-hero__mission,
+  .work-page-hero__visuals { position: relative; top: auto; right: auto; bottom: auto; left: auto; }
+  .work-page-hero__visuals { width: min(100%, 720px); height: min(72vw, 540px); margin: 36px auto 0; }
+  .work-page-hero__visual--builder { top: 12%; left: 38%; width: 44%; }
+  .work-page-hero__visual--materials { top: 0; left: 65%; width: 34%; }
+  .work-page-hero__visual--community { top: 52%; left: 20%; width: 31%; }
+  .work-page-hero__mission { width: min(100%, 610px); margin: 18px auto 0; }
+}
+
+@media (max-width: 600px) {
+  .work-page-hero__canvas { padding: 16px 20px 42px; }
+  .work-page-hero__visuals { height: min(83vw, 365px); margin-top: 28px; }
+  .work-page-hero__visual::after { border-width: 7px; }
+  .work-page-hero__visual--builder { top: 10%; left: 37%; width: 48%; }
+  .work-page-hero__visual--materials { top: 0; left: 66%; width: 35%; }
+  .work-page-hero__visual--community { top: 53%; left: 16%; width: 35%; }
+  .work-page-hero__mission { width: min(100%, 344px); margin-top: 8px; column-gap: 14px; }
+  .work-page-hero__mission p { font-size: 15px; line-height: 1.55; }
+}
+
+/* Work categories --------------------------------------------------------
+ * This is intentionally a fixed-height explanation pane: on a mouse the
+ * active category changes on hover, but neither the hero photographs nor the
+ * rest of the page is pushed down. Keyboard focus and touch taps use exactly
+ * the same state. */
+.work-page-accordion {
+  position: absolute;
+  z-index: 3;
+  top: min(12.1cqi, 11.5rem);
+  left: clamp(2rem, 4cqi, 4.6rem);
+  width: min(29cqi, 34rem);
+  color: #241c14;
+}
+
+.work-page-accordion__inner { width: 100%; }
+
+.work-page-accordion__heading p {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.8cqi, 2.25rem);
+  margin: 0 0 clamp(1rem, 1.5cqi, 1.65rem);
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.75rem, 1.05cqi, 1.15rem);
+  font-weight: 600;
+  letter-spacing: .25em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.work-page-accordion__heading p::after {
+  display: block;
+  width: clamp(8rem, 17cqi, 20rem);
+  height: 1px;
+  background: rgb(36 28 20 / .38);
+  content: '';
+}
+
+.work-page-accordion__sr-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.work-page-accordion__content { display: grid; gap: clamp(.7rem, 1.05cqi, 1.15rem); }
+
+.work-page-accordion__list { display: grid; gap: clamp(.28rem, .48cqi, .55rem); }
+
+.work-page-accordion__list button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: var(--work-page-display-size, clamp(1.25rem, 1.78cqi, 2.375rem));
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-align: left;
+  transition: color .18s ease, padding-left .18s ease;
+}
+
+.work-page-accordion__list button:is(:hover, :focus-visible, .is-active) {
+  color: #638f55;
+  outline: none;
+}
+
+.work-page-accordion__detail {
+  /* The three concise descriptions all fit in this fixed reading measure.
+     Reserving the tallest one avoids any change in the CTA's position as a
+     visitor hovers or tabs through the pillars. */
+  min-height: clamp(5.5rem, 5.6cqi, 6.25rem);
+  padding: 0;
+}
+
+.work-page-accordion__detail p:last-child {
+  margin: 0;
+  color: #6b6259;
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(.75rem, .92cqi, 1.05rem);
+  letter-spacing: -.02em;
+  line-height: 1.43;
+}
+
+.work-page-accordion__cta {
+  display: inline-flex;
+  /* Match the original hero action's generous pill proportions. */
+  min-width: clamp(13.5rem, 16.25cqi, 19.25rem);
+  min-height: clamp(3.25rem, 3.55cqi, 4.25rem);
+  margin-top: clamp(.15rem, .42cqi, .5rem);
+  padding: .8rem 1.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #779f62, #588d4d);
+  color: #fffdf5;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.85rem, 1.02cqi, 1.15rem);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1;
+  transition: transform .24s ease, background .24s ease;
+}
+
+.work-page-accordion__cta span { font-size: 1.3em; line-height: .8; }
+.work-page-accordion__cta:hover { background: #4c833f; transform: translateX(4px); }
+
+@media (max-width: 1100px) {
+  .work-page-accordion {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(100%, 610px);
+    margin: 80px auto 0;
+  }
+
+  .work-page-accordion__heading p { font-size: 13px; }
+  .work-page-accordion__list button { font-size: clamp(27px, 7.6vw, 39px); }
+  .work-page-accordion__detail { min-height: 132px; }
+  .work-page-accordion__detail p:last-child { font-size: clamp(15px, 2.15vw, 17px); }
+  .work-page-accordion__cta { min-width: 216px; min-height: 54px; font-size: 16px; }
+}
+
+@media (max-width: 600px) {
+  .work-page-accordion {
+    width: 100%;
+    margin-top: 68px;
+  }
+
+  .work-page-accordion__heading p { gap: 13px; margin-bottom: 19px; font-size: 11px; letter-spacing: .2em; }
+  .work-page-accordion__heading p::after { width: min(25vw, 110px); }
+  .work-page-accordion__list button { font-size: clamp(17px, 4.8vw, 20px); }
+  .work-page-accordion__detail { min-height: 145px; padding: 14px 16px; }
+  .work-page-accordion__detail p:last-child { font-size: 14px; line-height: 1.48; }
+  .work-page-accordion__cta { min-width: 190px; min-height: 49px; font-size: 14px; }
+}
+
+/* Consultation services -------------------------------------------------
+ * This is a clean editorial continuation of the Work hero. Its title begins
+ * at the same calm page-edge inset and opening rhythm used throughout Home,
+ * with the services contained inside the shared measured canvas. */
+.consultation-services {
+  --consultation-heading-color: #241c14;
+  --consultation-rule-color: rgb(36 28 20 / .42);
+  --consultation-copy-color: #241c14;
+  --consultation-item-heading-color: #fffdf5;
+  --consultation-item-copy-color: rgb(255 253 245 / .78);
+  --consultation-statement-color: #241c14;
+  position: relative;
+  width: 100%;
+  min-height: var(--desktop-section-block);
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+.consultation-services__canvas {
+  position: relative;
+  z-index: 1;
+  width: var(--desktop-section-inline);
+  min-height: var(--desktop-section-block);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+/* At rest the field is a precise capsule around the consultation options.
+ * The scroll treatment temporarily opens it to the entire section before
+ * resolving back to this measured focus state. */
+.consultation-services__backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(circle at 50% 38%, #175a3d 0%, var(--deep-navy-green) 72%);
+  clip-path: inset(31% 3.5% 35% 3.5% round 3.5rem);
+  will-change: clip-path;
+}
+
+.consultation-services__content {
+  position: absolute;
+  /* Match Home's tighter between-section handoff: this is a continuation of
+     the Work story, not a separate landing screen. */
+  top: clamp(2.75rem, 3.6cqi, 4.5rem);
+  left: clamp(2rem, 3.5cqi, 4rem);
+  width: min(78cqi, calc(100% - clamp(2rem, 3.5cqi, 4rem) - clamp(11rem, 15cqi, 17rem)));
+  color: #241c14;
+}
+
+.consultation-services__header { text-align: center; }
+
+.consultation-services__header h2 {
+  margin: 0;
+  color: var(--consultation-heading-color);
+  /* Deliberately share the Work / Home hero display system instead of
+     introducing a second, oversized section-heading treatment. */
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: var(--work-page-display-size, clamp(1.25rem, 1.78cqi, 2.375rem));
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.18;
+}
+
+.consultation-services__header > span {
+  display: block;
+  width: min(12.6cqi, 14.9rem);
+  height: 1px;
+  margin: clamp(1.05rem, 1.45cqi, 1.7rem) auto clamp(1.15rem, 1.6cqi, 1.9rem);
+  background: var(--consultation-rule-color);
+}
+
+.consultation-services__header p {
+  max-width: min(55cqi, 65rem);
+  margin: 0 auto;
+  color: var(--consultation-copy-color);
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(1rem, 1.23cqi, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.42;
+}
+
+.consultation-services__items {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.45cqi, 1.7rem);
+  /* A clear editorial pause gives the focused green field room to arrive. */
+  margin-top: clamp(2.45rem, 3.35cqi, 3.9rem);
+  padding: clamp(1.65rem, 2.2cqi, 2.6rem) clamp(1.1rem, 1.65cqi, 1.9rem);
+}
+
+.consultation-services__item {
+  min-width: 0;
+  text-align: center;
+}
+
+.consultation-services__icon {
+  display: grid;
+  width: clamp(3.8rem, 4.8cqi, 5.65rem);
+  aspect-ratio: 1;
+  margin: 0 auto clamp(.8rem, 1.15cqi, 1.3rem);
+  place-items: center;
+  border: 1px solid rgb(255 253 245 / .18);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb77f 0%, #efa06b 65%, #d77d50 100%);
+  box-shadow: 0 .28rem .85rem rgb(0 39 25 / .2);
+}
+
+.consultation-services__icon img {
+  display: block;
+  width: 66%;
+  height: 66%;
+  object-fit: contain;
+}
+
+.consultation-services__item h3 {
+  min-height: 2.55em;
+  margin: 0;
+  color: var(--consultation-item-heading-color);
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(.9rem, 1.12cqi, 1.32rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.14;
+}
+
+.consultation-services__item p {
+  margin: clamp(.65rem, .88cqi, 1rem) auto 0;
+  color: var(--consultation-item-copy-color);
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.68rem, .82cqi, .96rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.52;
+}
+
+.consultation-services__statement {
+  margin: clamp(2.7rem, 3.75cqi, 4.4rem) auto 0;
+  color: var(--consultation-statement-color);
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.94rem, 1.17cqi, 1.38rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+
+@media (max-width: 1100px) {
+  .consultation-services {
+    min-height: 0;
+    padding: 32px 28px 66px;
+  }
+
+  .consultation-services__canvas {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .consultation-services__content {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(100%, 840px);
+    margin: 0 auto;
+  }
+
+  .consultation-services__header h2 { font-size: clamp(27px, 7.6vw, 39px); }
+  .consultation-services__header p { max-width: 780px; font-size: clamp(16px, 2.15vw, 21px); }
+  .consultation-services__items { margin-top: 43px; padding: 26px 20px; gap: 22px; }
+  .consultation-services__item h3 { font-size: clamp(14px, 1.85vw, 18px); }
+  .consultation-services__item p { font-size: clamp(11px, 1.36vw, 14px); }
+}
+
+@media (max-width: 700px) {
+  .consultation-services { padding: 20px 20px 54px; }
+
+  .consultation-services__header h2 { font-size: clamp(17px, 4.8vw, 20px); }
+  .consultation-services__header > span { width: min(48vw, 180px); margin: 16px 0 18px; }
+  .consultation-services__header p { font-size: 15px; line-height: 1.52; }
+
+  .consultation-services__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 18px;
+    margin-top: 38px;
+    padding: 24px 12px;
+  }
+
+  .consultation-services__icon { width: 66px; margin-bottom: 11px; }
+  .consultation-services__item h3 { min-height: 0; font-size: 17px; }
+  .consultation-services__item p { font-size: 12px; line-height: 1.5; }
+  .consultation-services__item:last-child { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
+  .consultation-services__statement { margin-top: 43px; font-size: 16px; }
+}
+
+
