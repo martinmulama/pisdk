@@ -655,6 +655,76 @@
     font-weight: 500;
     letter-spacing: -.02em;
   }
+
+  .impact-completed-pilot {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 7;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(calc(100% - 96px), 720px);
+    margin: 76px auto 0;
+    color: #0c4030;
+    row-gap: 30px;
+  }
+  .impact-completed-pilot__title { margin: 0; }
+  .impact-completed-pilot__title--left { grid-column: 1; }
+  .impact-completed-pilot__title--right { grid-column: 2; text-align: right; }
+  .impact-completed-pilot__title p {
+    margin: 0 0 9px;
+    color: #3d7474;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .17em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .impact-completed-pilot__title h2,
+  .impact-completed-pilot__title h3 {
+    margin: 0;
+    color: #0c4030;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(25px, 3.7vw, 33px);
+    font-weight: 600;
+    letter-spacing: -.05em;
+    line-height: 1.12;
+  }
+  .impact-completed-pilot__journey {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .impact-completed-pilot__brace {
+    display: none;
+  }
+  .impact-completed-pilot__narrative > p {
+    margin: 0;
+    color: #3d7474;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(15px, 2.1vw, 17px);
+    font-weight: 400;
+    line-height: 1.58;
+  }
+  .impact-completed-pilot__narrative > p + p { margin-top: 18px; }
+  .impact-completed-pilot__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .impact-completed-pilot__actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #205f5b;
+    border-radius: 999px;
+    color: #205f5b;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    text-align: center;
+  }
+  .impact-completed-pilot__actions a:first-child { border-color: #bd5432; background: #bd5432; color: #fff8ed; }
   .impact-tagline { display: none; }
 }
 

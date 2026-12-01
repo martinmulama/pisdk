@@ -128,6 +128,14 @@ body:has(.work-page-shell),
 }
 
 @media (max-width: 600px) {
+  /* Home's header sits inside its 20px hero padding. Work's canvas begins
+     below the header, so mirror that field here for an identical lock-up and
+     menu relationship before the shared sticky state takes over. */
+  .work-page-shell:not(.mobile-nav-is-sticky) .work-page-hero > .mobile-hero-header {
+    width: calc(100% - 40px);
+    margin-inline: 20px;
+  }
+
   .work-page-hero__canvas { padding: 16px 20px 42px; }
   .work-page-hero__visuals { height: min(83vw, 365px); margin-top: 28px; }
   .work-page-hero__visual::after { border-width: 7px; }

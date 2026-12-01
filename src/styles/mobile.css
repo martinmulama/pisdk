@@ -61,7 +61,9 @@
     z-index: 4;
     display: flex;
     align-items: center;
-    justify-content: center;
+    /* Leave a physical menu lane at right. The lock-up begins at the left
+       content edge instead of crossing under the hamburger on small phones. */
+    justify-content: flex-start;
     order: 1;
     width: 100%;
     min-height: 36px;
@@ -76,7 +78,9 @@
     left: 12px;
     width: auto;
     min-height: 54px;
-    padding: 8px 12px;
+    /* With the fixed header inset by 12px, an 8px horizontal pad gives the
+       brand the same 20px viewport inset it has before the sticky handoff. */
+    padding: 8px;
     border-radius: 14px;
     background: #f3f4ec;
     box-shadow: 0 8px 22px rgba(6, 55, 37, .12);
@@ -570,6 +574,76 @@
     font-weight: 500;
     letter-spacing: -.02em;
   }
+
+  .impact-completed-pilot {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 7;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(calc(100% - 40px), 420px);
+    margin: 64px auto 0;
+    color: #0c4030;
+    row-gap: 26px;
+  }
+  .impact-completed-pilot__title { margin: 0; }
+  .impact-completed-pilot__title--left { grid-column: 1; }
+  .impact-completed-pilot__title--right { grid-column: 2; text-align: right; }
+  .impact-completed-pilot__title p {
+    margin: 0 0 8px;
+    color: #3d7474;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .impact-completed-pilot__title h2,
+  .impact-completed-pilot__title h3 {
+    margin: 0;
+    color: #0c4030;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(20px, 5.7vw, 25px);
+    font-weight: 600;
+    letter-spacing: -.05em;
+    line-height: 1.12;
+  }
+  .impact-completed-pilot__journey {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .impact-completed-pilot__brace {
+    display: none;
+  }
+  .impact-completed-pilot__narrative > p {
+    margin: 0;
+    color: #3d7474;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(13px, 3.8vw, 15px);
+    font-weight: 400;
+    line-height: 1.58;
+  }
+  .impact-completed-pilot__narrative > p + p { margin-top: 16px; }
+  .impact-completed-pilot__actions { display: grid; gap: 9px; margin-top: 22px; }
+  .impact-completed-pilot__actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #205f5b;
+    border-radius: 999px;
+    color: #205f5b;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    text-align: center;
+  }
+  .impact-completed-pilot__actions a:first-child { border-color: #bd5432; background: #bd5432; color: #fff8ed; }
   .impact-tagline { display: none; }
 
   /* Get involved is the mobile counterpart to the desktop service capsule.
@@ -689,7 +763,10 @@
     min-height: 48px;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
+    /* This is a grid child, so justify-self centres against the full section
+       track (and therefore the viewport), not a preceding card column. */
+    justify-self: center;
+    margin: 0;
     padding: 12px 22px;
     border-radius: 999px;
     background: linear-gradient(105deg, #4b7148, #658c56);

@@ -71,10 +71,15 @@
     left: calc(50% - min(13.125cqi, 15rem));
     width: min(26.25cqi, 30rem);
     height: min(4cqi, 4.6rem);
-    background-image: var(--brand-image);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% auto;
+  }
+
+  /* The shared live lock-up owns its visual treatment in brand.css. */
+  .brand {
+    left: 50%;
+    width: clamp(20rem, 28vw, 34rem);
+    height: auto;
+    aspect-ratio: 775 / 117;
+    transform: translateX(-50%);
   }
 
   .desktop-nav {
@@ -102,28 +107,6 @@
 
   .desktop-nav a:hover,
   .desktop-nav .active { color: #e04c30; }
-
-  .desktop-nav__brand { display: none; }
-
-  @media (min-width: 1200px) and (orientation: landscape) {
-    .desktop-nav__brand {
-      position: fixed;
-      z-index: 3;
-      display: flex;
-      border-radius: 2px;
-      visibility: hidden;
-      cursor: pointer;
-      background-image: var(--brand-image);
-      background-repeat: no-repeat;
-      background-position: 50% 50%;
-      background-size: 100% auto;
-    }
-
-    .desktop-nav__brand:focus-visible {
-      outline: 2px solid #779f62;
-      outline-offset: 5px;
-    }
-  }
 
   .feature-image {
     position: absolute;
@@ -226,28 +209,34 @@
 
   .mission {
     position: absolute;
-    top: calc(var(--story-top) + var(--hero-ring-size) + var(--hero-copy-gap));
+    /* The mission closes on the same baseline as the Hero footer principle.
+       Giving it a little more measure also keeps the shared body size from
+       generating an unnecessary extra line at standard desktop widths. */
+    top: auto;
+    bottom: clamp(1.5rem, 3.7cqi, 3.5rem);
     left: 45.5%;
     display: grid;
     grid-template-columns: 1px minmax(0, 1fr);
-    width: min(40.5%, calc(100% - 45.5% - var(--section-gutter)));
+    width: min(44%, calc(100% - 45.5% - var(--section-gutter)));
     column-gap: clamp(1rem, 2cqi, 2.5rem);
+    align-items: stretch;
   }
 
   .mission-rule {
     width: 1px;
-    height: clamp(9.5rem, 11cqi, 13.5rem);
+    height: auto;
     background: #9ba885;
   }
 
   .mission p {
-    margin: min(.22cqi, .3rem) 0 min(1.3cqi, 1.5rem);
+    margin: min(.22cqi, .3rem) 0 min(.9cqi, 1rem);
     color: #3d7474;
     font-size: var(--body-size);
     line-height: 1.62;
   }
 
   .mission p + p { margin-top: 0; }
+  .mission p:last-child { margin-bottom: 0; }
 
   .tagline {
     position: absolute;

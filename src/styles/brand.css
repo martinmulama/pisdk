@@ -1,0 +1,170 @@
+/* Shared PISDK lock-up ---------------------------------------------------
+ * The header mark is assembled from live type and the original emblem crop
+ * at every breakpoint. That avoids placing new charcoal text over the old
+ * flattened green descriptor, so it can never overlap or be cut off. */
+:root {
+  --brand-surface: #f3f4ec;
+  --brand-descriptor-ink: #241c14;
+}
+
+.brand {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  background: none !important;
+  color: var(--brand-descriptor-ink);
+  overflow: visible;
+}
+
+.brand__lockup {
+  display: grid;
+  /* Keep the mark and acronym in fixed, protected lanes. The descriptor
+     takes the remaining space, so it cannot flow underneath the emblem. */
+  grid-template-columns: minmax(0, 1fr) 2.8rem 5.35rem;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  /* Fixed shared measurements keep Home and Our Work identical at a given
+     breakpoint; neither page's content container can rescale the lock-up. */
+  column-gap: .52rem;
+}
+
+.brand__descriptor {
+  display: block;
+  color: var(--brand-descriptor-ink);
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: .59rem;
+  font-weight: 650;
+  letter-spacing: .115em;
+  line-height: 1.42;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.brand__emblem {
+  display: grid;
+  width: 100%;
+  height: min(2.8rem, 76%);
+  min-height: 0;
+  place-items: center;
+}
+
+.brand__emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand__wordmark {
+  display: block;
+  min-width: max-content;
+  overflow: visible;
+  color: #526f47;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand__wordmark b {
+  color: #d95a30;
+  font: inherit;
+}
+
+/* Keep the final K as a dedicated glyph. Some mobile font rasterizers clip a
+   final italic/diagonal edge when a word ends exactly at a grid boundary. */
+.brand__wordmark-k {
+  display: inline-block;
+  min-width: .68em;
+}
+
+@media (min-width: 1101px) {
+  .brand {
+    top: min(1.074cqi, 1.25rem);
+    left: 50%;
+    width: clamp(21rem, 23vw, 28rem);
+    height: clamp(3.15rem, 3.55vw, 3.85rem);
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .mobile-hero-header .brand {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(51vw, 26rem);
+    height: clamp(3.7rem, 7.6vw, 4.75rem);
+    margin: 0 0 .5rem;
+    transform: none;
+  }
+
+  .brand__lockup {
+    grid-template-columns: minmax(0, 1fr) 3.15rem 4.7rem;
+  }
+
+  .brand__descriptor { font-size: clamp(.53rem, 1.05vw, .72rem); }
+  .brand__wordmark { font-size: clamp(1.4rem, 2.5vw, 1.95rem); }
+}
+
+@media (max-width: 600px) {
+  /* The full-page loader already masks the page. Keep the header mark out of
+     the Hero entrance clip so delayed or interrupted mobile reveals cannot
+     leave its text truncated. */
+  .hero--mobile-merge .mobile-hero-header .brand {
+    clip-path: inset(0) !important;
+  }
+
+  .mobile-hero-header .brand {
+    position: relative;
+    top: auto;
+    left: auto;
+    /* The header reserves a separate right-side lane for the menu toggle.
+       The lock-up is therefore never centred beneath it on a 320px phone. */
+    width: min(70vw, 13.9rem);
+    height: 2.8rem;
+    margin: 0;
+    transform: none;
+  }
+
+  .page-shell:not(.hero-is-ready) .mobile-hero-header .brand {
+    transform: translateY(-1cqw);
+  }
+
+  .page-shell.mobile-nav-is-sticky .mobile-hero-header .brand {
+    /* Keep the sticky lock-up identical to its original hero placement. */
+    width: min(70vw, 13.9rem);
+    transform: none;
+  }
+
+  .brand__lockup {
+    /* Give the full PISDK wordmark an explicit lane: the orange K must not
+       compete with the hamburger control or be clipped at narrow widths. */
+    grid-template-columns: minmax(0, 1fr) 1.45rem 3.15rem;
+    column-gap: .26rem;
+  }
+
+  .brand__descriptor {
+    font-size: clamp(6.5px, 1.82vw, 7.25px);
+    font-weight: 650;
+    letter-spacing: .025em;
+    line-height: 1.34;
+  }
+
+  .brand__emblem {
+    min-height: 2.05rem;
+    height: 2.25rem;
+  }
+
+  .brand__wordmark {
+    font-size: clamp(.92rem, 3.7vw, 1.05rem);
+    letter-spacing: .035em;
+  }
+
+  .page-shell.mobile-nav-is-sticky .brand__lockup {
+    transform: none;
+  }
+}

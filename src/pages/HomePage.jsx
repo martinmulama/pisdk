@@ -347,16 +347,40 @@ function Impact() {
 
       <a className="impact-cta" href="#get-involved">Support the Rebuild <span aria-hidden="true">→</span></a>
 
-      <div className="tagline impact-tagline" aria-label="Building dignity. Restoring resources. Transforming construction.">
-        <span>Building Dignity.</span><span>Restoring Resources.</span><span>Transforming Construction.</span>
-      </div>
+      <section className="impact-completed-pilot" id="kianda-completed-rebuild" aria-labelledby="kianda-pilot-heading">
+        <header className="impact-completed-pilot__title impact-completed-pilot__title--left">
+          <p>Completed pilot — Kianda Village</p>
+          <h2 id="kianda-pilot-heading">We focus on</h2>
+        </header>
+
+        <div className="impact-completed-pilot__journey">
+          <span className="impact-completed-pilot__brace impact-completed-pilot__brace--left" aria-hidden="true">(</span>
+          <div className="impact-completed-pilot__narrative">
+            <p>In Kianda Village, Kibera, PISDK recently completed a full structural rebuild for a vulnerable local family whose collapsing, compromised home posed an immediate safety hazard. Applying our “Reverse-Design” technical framework, we executed deep site clearance and foundational stabilization utilizing 100% salvaged masonry and reclaimed construction and demolition (C&amp;D) waste. Apart from installing a newly secured protective roof, every structural component, from walling materials to structural timber and door frames—was salvaged, modified, and custom-adapted on site to fit the architectural parameters.</p>
+            <p>This pilot successfully delivered a safe, dignified, and resilient residential home at a fraction of standard construction costs, proving that circular material loops can solve urgent housing crises while diverting tonnes of waste from local dumpsites.</p>
+            <div className="impact-completed-pilot__actions" aria-label="Ways to explore and support the Kianda rebuild">
+              <a href="#current-pilots">See before &amp; after photos <span aria-hidden="true">→</span></a>
+              <a href="#donate-materials">Support the next family rebuild <span aria-hidden="true">→</span></a>
+              <a href="#partner-with-us">Partner with us <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <span className="impact-completed-pilot__brace impact-completed-pilot__brace--right" aria-hidden="true">)</span>
+        </div>
+
+        <aside className="impact-completed-pilot__title impact-completed-pilot__title--right">
+          <p>Reverse-Design in action</p>
+          <h3>work that truly<br />matters.</h3>
+        </aside>
+      </section>
     </section>
   )
 }
 
 function InvolvementCard({ way }) {
+  const anchorId = way.id === 'donate' ? 'donate-materials' : way.id === 'partner' ? 'partner-with-us' : undefined
+
   return (
-    <article className={`involvement-card involvement-card--${way.id}`}>
+    <article id={anchorId} className={`involvement-card involvement-card--${way.id}`}>
       <img className="involvement-card__icon" src={way.icon} alt="" aria-hidden="true" />
       <h3>{way.title}</h3>
       <p>{way.copy}</p>
@@ -680,52 +704,6 @@ export default function HomePage() {
 
     return () => media.revert()
   }, [isPreloaderDone])
-
-  useLayoutEffect(() => {
-    if (!isHeroReady || !pageRef.current) return undefined
-
-    const compactLayout = window.matchMedia('(max-width: 860px), (min-width: 861px) and (max-width: 1100px) and (max-height: 900px)')
-    const shell = pageRef.current
-    const hero = shell.querySelector('.hero')
-    const heroNote = shell.querySelector('.hero > .tagline')
-    const impact = shell.querySelector('.impact')
-    const impactNote = impact?.querySelector('.impact-tagline')
-    if (!hero || !heroNote || !impact || !impactNote) return undefined
-
-    let frame = 0
-    const alignImpactNote = () => {
-      frame = 0
-      if (compactLayout.matches) {
-        impactNote.style.removeProperty('--hero-footer-note-left')
-        return
-      }
-      const heroLeft = heroNote.getBoundingClientRect().left
-      const impactLeft = impact.getBoundingClientRect().left
-      impactNote.style.setProperty('--hero-footer-note-left', `${Math.max(0, heroLeft - impactLeft)}px`)
-    }
-    const scheduleAlignment = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(alignImpactNote)
-    }
-    const resizeObserver = new ResizeObserver(scheduleAlignment)
-
-    resizeObserver.observe(hero)
-    resizeObserver.observe(impact)
-    window.addEventListener('resize', scheduleAlignment)
-    compactLayout.addEventListener('change', scheduleAlignment)
-    // The delayed hero entrance is complete at this point, so its temporary
-    // transform is never captured as the Impact note's reference edge.
-    const settledTimer = window.setTimeout(scheduleAlignment, 1400)
-
-    return () => {
-      cancelAnimationFrame(frame)
-      window.clearTimeout(settledTimer)
-      resizeObserver.disconnect()
-      window.removeEventListener('resize', scheduleAlignment)
-      compactLayout.removeEventListener('change', scheduleAlignment)
-      impactNote.style.removeProperty('--hero-footer-note-left')
-    }
-  }, [isHeroReady])
 
   useEffect(() => {
     if (!isPreloaderDone) return undefined
@@ -1581,6 +1559,95 @@ export default function HomePage() {
           const copy = service.querySelector('p')
           gsap.set([circle, copy], { clearProps: 'transform,clipPath' })
         })
+      }
+    })
+
+    return () => media.revert()
+  }, [isPreloaderDone])
+
+  useLayoutEffect(() => {
+    if (!isPreloaderDone || !pageRef.current) return undefined
+
+    // The Kianda brace sequence is a desktop-only enhancement. On compact
+    // viewports the chapter remains a static, readable story—no pinning,
+    // scrubbing, transforms, or ScrollTrigger setup.
+    if (!window.matchMedia('(min-width: 1101px) and (prefers-reduced-motion: no-preference)').matches) return undefined
+
+    const media = gsap.matchMedia()
+
+    media.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
+      const scope = pageRef.current
+      const pilot = scope.querySelector('.impact-completed-pilot')
+      const leftTitle = scope.querySelector('.impact-completed-pilot__title--left')
+      const rightTitle = scope.querySelector('.impact-completed-pilot__title--right')
+      const leftBrace = scope.querySelector('.impact-completed-pilot__brace--left')
+      const rightBrace = scope.querySelector('.impact-completed-pilot__brace--right')
+      const narrative = scope.querySelector('.impact-completed-pilot__narrative')
+
+      if (!pilot || !leftTitle || !rightTitle || !leftBrace || !rightBrace || !narrative) return undefined
+
+      // The opening state reads as a single sentence: titles alongside a
+      // compact “()”. As the pinned scroll advances, the sentence opens into
+      // an editorial frame for the Kianda pilot story.
+      const openingCentreY = () => pilot.offsetHeight * .3
+      const positionAt = (element, xFraction) => {
+        const pilotBounds = pilot.getBoundingClientRect()
+        const elementBounds = element.getBoundingClientRect()
+        const elementCentreX = (elementBounds.left - pilotBounds.left) + (elementBounds.width / 2)
+        const elementCentreY = (elementBounds.top - pilotBounds.top) + (elementBounds.height / 2)
+
+        return {
+          x: (pilot.offsetWidth * xFraction) - elementCentreX,
+          y: openingCentreY() - elementCentreY,
+        }
+      }
+
+      gsap.set(leftTitle, {
+        ...positionAt(leftTitle, .20),
+        willChange: 'transform',
+      })
+      gsap.set(rightTitle, {
+        ...positionAt(rightTitle, .65),
+        willChange: 'transform',
+      })
+      gsap.set(leftBrace, {
+        /* The compact brace pair is centred on the Kibera story divider. */
+        ...positionAt(leftBrace, .40),
+        scale: .38,
+        transformOrigin: '50% 50%',
+        willChange: 'transform',
+      })
+      gsap.set(rightBrace, {
+        ...positionAt(rightBrace, .45),
+        scale: .38,
+        transformOrigin: '50% 50%',
+        willChange: 'transform',
+      })
+      gsap.set(narrative, { clipPath: 'inset(0 0 100% 0)', willChange: 'clip-path' })
+
+      const reveal = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: pilot,
+          start: 'top top',
+          end: '+=135%',
+          pin: true,
+          pinSpacing: true,
+          scrub: .65,
+          invalidateOnRefresh: true,
+        },
+      })
+
+      reveal
+        .to(leftTitle, { x: 0, y: 0, duration: .52 }, 0)
+        .to(rightTitle, { x: 0, y: 0, duration: .52 }, 0)
+        .to(leftBrace, { x: 0, y: 0, scale: 1, duration: .6 }, .04)
+        .to(rightBrace, { x: 0, y: 0, scale: 1, duration: .6 }, .04)
+        .to(narrative, { clipPath: 'inset(0 0 0% 0)', duration: .46 }, .44)
+
+      return () => {
+        reveal.kill()
+        gsap.set([leftTitle, rightTitle, leftBrace, rightBrace, narrative], { clearProps: 'transform,clipPath,willChange,transformOrigin' })
       }
     })
 

@@ -1,0 +1,68 @@
+/* Home shares the Work page's quiet editorial surface and ink. Accent rings,
+   photography, and inverse type on the green participation canvas remain
+   deliberately untouched. */
+:root {
+  --home-surface: #f3f4ec;
+  --home-ink: #241c14;
+  color: var(--home-ink);
+  background: var(--home-surface);
+}
+
+body,
+.page-shell { background-color: var(--home-surface); }
+
+.page-shell {
+  color: var(--home-ink);
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.page-shell .hero,
+.page-shell .what-we-do,
+.page-shell .impact,
+.page-shell .mobile-hero-merge { background-color: var(--home-surface); }
+
+/* Hero ----------------------------------------------------------------- */
+.page-shell .desktop-nav a,
+.page-shell .mobile-nav a,
+.page-shell .hero h1,
+.page-shell .hero .mission p,
+.page-shell .hero .tagline,
+.page-shell .mobile-hero-merge__mission p { color: var(--home-ink); }
+
+.page-shell .desktop-nav .active,
+.page-shell .desktop-nav a:hover { color: #e04c30; }
+
+/* Preserve the Hero display scale shown in the approved layout. The palette
+   change is intentionally colour-only; it does not reduce the hero brief. */
+.page-shell .hero h1 {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(1.25rem, 1.78cqi, 2.375rem);
+}
+
+/* What we do ----------------------------------------------------------- */
+.page-shell .work-intro h2,
+.page-shell .work-card,
+.page-shell .work-card h3,
+.page-shell .work-card p,
+.page-shell .work-summary,
+.page-shell .work-mobile-service__circle h3 { color: var(--home-ink); }
+
+/* Impact and the Kianda chapter --------------------------------------- */
+.page-shell .impact :is(.impact-label, h2, h3, p, .impact-completed-pilot__brace) {
+  color: var(--home-ink);
+}
+
+.page-shell .impact-completed-pilot__actions a {
+  border-color: var(--home-ink);
+  color: var(--home-ink);
+}
+
+.page-shell .impact-completed-pilot__actions a:first-child {
+  border-color: #bd5432;
+  color: #fff8ed;
+}
+
+/* Get involved --------------------------------------------------------- */
+.page-shell .get-involved :is(.get-involved__intro h2, .get-involved__intro p, .involvement-card, .involvement-card h3, .involvement-card p) {
+  color: var(--home-ink);
+}

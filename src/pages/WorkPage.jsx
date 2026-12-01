@@ -451,6 +451,36 @@ export default function WorkPage() {
   useConsultationFocus(pageRef)
   useDesignPrinciplesMotion(pageRef, orbitMotionRef)
 
+  /* Home and Work share one mobile navigation treatment: the header belongs
+     to the opening hero, then becomes the same persistent control surface
+     after that hero has cleared. */
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia()
+
+    media.add('(max-width: 860px), (min-width: 861px) and (max-width: 1100px) and (max-height: 900px), (min-width: 861px) and (max-width: 1100px) and (min-height: 901px) and (orientation: portrait)', () => {
+      const shell = pageRef.current
+      const hero = shell?.querySelector('.work-page-hero')
+      if (!shell || !hero) return undefined
+
+      const setStickyNavigation = (isSticky) => shell.classList.toggle('mobile-nav-is-sticky', isSticky)
+      const trigger = ScrollTrigger.create({
+        trigger: hero,
+        start: 'bottom top',
+        onEnter: () => setStickyNavigation(true),
+        onLeaveBack: () => setStickyNavigation(false),
+        onRefresh: (self) => setStickyNavigation(self.scroll() >= self.start),
+      })
+
+      setStickyNavigation(window.scrollY >= trigger.start)
+      return () => {
+        setStickyNavigation(false)
+        trigger.kill()
+      }
+    })
+
+    return () => media.revert()
+  }, [])
+
   return (
     <main ref={pageRef} id="top" className="page-shell work-page-shell hero-is-ready" style={{ '--brand-image': `url(${brandImage})` }}>
       <section className="work-page-hero" aria-labelledby="work-page-accordion-heading">

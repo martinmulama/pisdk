@@ -52,10 +52,6 @@ a { color: inherit; text-decoration: none; }
   left: calc(50% - 11.515cqw);
   width: 26.25cqw;
   height: 4cqw;
-  background-image: var(--brand-image);
-  background-repeat: no-repeat;
-  background-size: 100% auto;
-  background-position: center;
 }
 
 .desktop-nav {
@@ -82,10 +78,6 @@ a { color: inherit; text-decoration: none; }
   transition: color .2s ease;
 }
 .desktop-nav a:hover, .desktop-nav .active { color: #e04c30; }
-/* On full desktop layouts, one complete logo begins in the centred lock-up
-   and travels into the side panel. It settles as the PISDK mark and initials;
-   the side-nav links remain a still, centred group. */
-.desktop-nav__brand { display: none; }
 
 @media (min-width: 1200px) and (orientation: landscape) {
   .desktop-nav {
@@ -94,24 +86,6 @@ a { color: inherit; text-decoration: none; }
        push it sideways. The measured half-height centres the link stack
        while the nav itself remains completely still during scroll. */
     top: calc(50% - var(--nav-half-height, 100px));
-  }
-  .desktop-nav__brand {
-    position: fixed;
-    display: flex;
-    z-index: 3;
-    border-radius: 2px;
-    background-image: var(--brand-image);
-    background-repeat: no-repeat;
-    /* JS reframes this from the full hero lock-up to emblem + PISDK. */
-    background-size: 100% auto;
-    background-position: 50% 50%;
-    cursor: pointer;
-    will-change: auto;
-    visibility: hidden;
-  }
-  .desktop-nav__brand:focus-visible {
-    outline: 2px solid #779f62;
-    outline-offset: 5px;
   }
 }
 
@@ -643,6 +617,149 @@ h1 {
      shared canvas inset as a safe first-paint fallback. */
   left: var(--hero-footer-note-left, var(--section-footer-note-left));
 }
+
+/* Completed pilot — this is deliberately part of Impact's continuous warm
+   canvas. The existing first Impact chapter keeps its geometry; this next
+   chapter extends the same section with a scroll-opened Kianda story. */
+@media (min-width: 1101px) {
+  .impact {
+    /* One viewport is the composed chapter; ScrollTrigger supplies the extra
+       reading distance while it is pinned. */
+    --impact-completed-pilot-height: var(--desktop-canvas-height);
+    /* Begin the compact brace sentence close to the prior Impact story, so
+       it reads as its next sentence rather than a detached new section. */
+    --impact-completed-pilot-overlap: clamp(6rem, 10cqi, 12rem);
+    /* Reserve the same travel distance as the pinned scrub. This keeps the
+       following green Get Involved canvas entirely below the settled Kianda
+       story, instead of allowing it to pass behind the open braces. */
+    --impact-completed-pilot-scroll-distance: 135svh;
+    height: calc(var(--desktop-impact-height) + var(--impact-completed-pilot-height) + var(--impact-completed-pilot-scroll-distance) - var(--impact-completed-pilot-overlap));
+  }
+
+  .impact-completed-pilot {
+    position: absolute;
+    top: calc(var(--desktop-impact-height) - var(--impact-completed-pilot-overlap));
+    left: 0;
+    width: 100%;
+    min-height: var(--impact-completed-pilot-height);
+  }
+
+  .impact-completed-pilot__title {
+    position: absolute;
+    z-index: 1;
+    width: 23.5%;
+    margin: 0;
+    color: #205f5b;
+    will-change: transform;
+  }
+
+  /* These are the final positions. The pinned timeline brings both titles
+     here from the initial, sentence-like central arrangement. */
+  .impact-completed-pilot__title--left { top: 11%; left: 3.5%; }
+  .impact-completed-pilot__title--right { right: 10%; bottom: 12%; text-align: right; }
+
+  .impact-completed-pilot__title p {
+    margin: 0 0 clamp(.65rem, .85cqi, 1rem);
+    color: #3d7474;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(.55rem, .64cqi, .76rem);
+    font-weight: 600;
+    letter-spacing: .18em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .impact-completed-pilot__title h2,
+  .impact-completed-pilot__title h3 {
+    margin: 0;
+    color: inherit;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(1.4rem, 2.3cqi, 3rem);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: 1.1;
+  }
+
+  .impact-completed-pilot__journey {
+    position: absolute;
+    top: 16%;
+    /* Shift the full brace frame left: its midpoint aligns with the Kibera
+       project's 42.5% story divider, rather than putting one brace on it. */
+    right: 34.5%;
+    bottom: 16%;
+    left: 13.5%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(1rem, 1.8cqi, 2.2rem);
+  }
+
+  .impact-completed-pilot__brace {
+    color: #205f5b;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(5.5rem, 8.7cqi, 10.5rem);
+    font-weight: 300;
+    line-height: .7;
+    will-change: transform;
+  }
+
+  .impact-completed-pilot__narrative {
+    color: #3d7474;
+    clip-path: inset(0 0 0 0);
+    will-change: clip-path;
+  }
+
+  .impact-completed-pilot__narrative > p {
+    margin: 0;
+    color: inherit;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(.76rem, .98cqi, 1.15rem);
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.58;
+  }
+
+  .impact-completed-pilot__narrative > p + p { margin-top: clamp(.85rem, 1.25cqi, 1.45rem); }
+
+  .impact-completed-pilot__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(.55rem, .75cqi, .85rem);
+    margin-top: clamp(1.25rem, 1.8cqi, 2.1rem);
+  }
+
+  .impact-completed-pilot__actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45em;
+    min-height: clamp(2.25rem, 2.55cqi, 3rem);
+    padding: .55em 1em;
+    border: 1px solid #205f5b;
+    border-radius: 999px;
+    color: #205f5b;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(.64rem, .78cqi, .92rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+    text-align: center;
+    transition: transform .24s ease, background .24s ease, color .24s ease;
+  }
+
+  .impact-completed-pilot__actions a:first-child {
+    border-color: #bd5432;
+    background: #bd5432;
+    color: #fff8ed;
+  }
+
+  .impact-completed-pilot__actions a:hover {
+    background: #205f5b;
+    color: #fffdf5;
+    transform: translateY(-2px);
+  }
+}
+
 /* Get involved — a full-bleed counterpart to the Work service rail. */
 .get-involved {
   position: relative;
