@@ -61,11 +61,13 @@
     z-index: 4;
     display: flex;
     align-items: center;
-    /* Leave a physical menu lane at right. The lock-up begins at the left
-       content edge instead of crossing under the hamburger on small phones. */
-    justify-content: flex-start;
+    /* Treat the logo and menu as one centred header group. The expanded field
+       provides breathing room around a real menu gap on narrow phones. */
+    justify-content: center;
+    gap: 14px;
     order: 1;
-    width: 100%;
+    width: calc(100% + 12px);
+    margin-inline: -6px;
     min-height: 36px;
   }
   /* The Hero remains completely clear of a fixed header. As soon as its
@@ -78,15 +80,14 @@
     left: 12px;
     width: auto;
     min-height: 54px;
-    /* With the fixed header inset by 12px, an 8px horizontal pad gives the
-       brand the same 20px viewport inset it has before the sticky handoff. */
-    padding: 8px;
+    /* This creates the same 14px-to-viewport content field as the opening
+       header, so the centred logo/menu group does not shift at handoff. */
+    padding: 8px 2px;
     border-radius: 14px;
     background: #f3f4ec;
     box-shadow: 0 8px 22px rgba(6, 55, 37, .12);
   }
   .page-shell.mobile-nav-is-sticky .mobile-menu-toggle {
-    right: 6px;
     background: #f3f4ec;
   }
   .page-shell.mobile-nav-is-sticky .mobile-hero-header .brand {
@@ -117,8 +118,9 @@
     transform: translate(-6px, -1cqw);
   }
   .mobile-menu-toggle {
-    position: absolute;
-    right: 0;
+    position: relative;
+    right: auto;
+    flex: 0 0 46px;
     display: grid;
     width: 46px;
     height: 46px;

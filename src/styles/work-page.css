@@ -132,16 +132,24 @@ body:has(.work-page-shell),
      below the header, so mirror that field here for an identical lock-up and
      menu relationship before the shared sticky state takes over. */
   .work-page-shell:not(.mobile-nav-is-sticky) .work-page-hero > .mobile-hero-header {
-    width: calc(100% - 40px);
-    margin-inline: 20px;
+    /* Mirrors Home's expanded phone header field: both pages centre the same
+       lock-up + hamburger group on the same 14px page inset. */
+    width: calc(100% - 28px);
+    margin-inline: 14px;
   }
 
   .work-page-hero__canvas { padding: 16px 20px 42px; }
-  .work-page-hero__visuals { height: min(83vw, 365px); margin-top: 28px; }
+  /* When the header pins after its short initial scroll, replace its removed
+     flow height with top canvas space. The opening content therefore remains
+     visually stationary instead of stuttering upward. */
+  .work-page-shell.mobile-nav-is-sticky .work-page-hero__canvas { padding-top: 62px; }
+  .work-page-hero__visuals { height: min(83vw, 365px); margin-top: 22px; }
   .work-page-hero__visual::after { border-width: 7px; }
-  .work-page-hero__visual--builder { top: 10%; left: 37%; width: 48%; }
-  .work-page-hero__visual--materials { top: 0; left: 66%; width: 35%; }
-  .work-page-hero__visual--community { top: 53%; left: 16%; width: 35%; }
+  /* A loose triangular cadence preserves the collage character while keeping
+     the rings readable: the overlaps are now light touches, not collisions. */
+  .work-page-hero__visual--builder { top: 24%; left: 24%; width: 48%; }
+  .work-page-hero__visual--materials { top: 0; left: 55%; width: 35%; }
+  .work-page-hero__visual--community { top: 58%; left: 5%; width: 35%; }
   .work-page-hero__mission { width: min(100%, 344px); margin-top: 8px; column-gap: 14px; }
   .work-page-hero__mission p { font-size: 15px; line-height: 1.55; }
 }
@@ -280,7 +288,9 @@ body:has(.work-page-shell),
 @media (max-width: 600px) {
   .work-page-accordion {
     width: 100%;
-    margin-top: 68px;
+    /* Match Home's immediate header-to-hero rhythm instead of inserting a
+       detached runway before the opening Work statement. */
+    margin-top: 22px;
   }
 
   .work-page-accordion__heading p { gap: 13px; margin-bottom: 19px; font-size: 11px; letter-spacing: .2em; }

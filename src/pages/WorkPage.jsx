@@ -451,13 +451,13 @@ export default function WorkPage() {
   useConsultationFocus(pageRef)
   useDesignPrinciplesMotion(pageRef, orbitMotionRef)
 
-  /* Home and Work share one mobile navigation treatment: the header belongs
-     to the opening hero, then becomes the same persistent control surface
-     after that hero has cleared. */
+  /* Let the Work header begin naturally with the hero, then pin it after a
+     short intentional scroll. The paired canvas offset in CSS preserves the
+     document geometry when it becomes fixed. */
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
 
-    media.add('(max-width: 860px), (min-width: 861px) and (max-width: 1100px) and (max-height: 900px), (min-width: 861px) and (max-width: 1100px) and (min-height: 901px) and (orientation: portrait)', () => {
+    media.add('(max-width: 600px)', () => {
       const shell = pageRef.current
       const hero = shell?.querySelector('.work-page-hero')
       if (!shell || !hero) return undefined
@@ -465,7 +465,7 @@ export default function WorkPage() {
       const setStickyNavigation = (isSticky) => shell.classList.toggle('mobile-nav-is-sticky', isSticky)
       const trigger = ScrollTrigger.create({
         trigger: hero,
-        start: 'bottom top',
+        start: 'top -64px',
         onEnter: () => setStickyNavigation(true),
         onLeaveBack: () => setStickyNavigation(false),
         onRefresh: (self) => setStickyNavigation(self.scroll() >= self.start),
