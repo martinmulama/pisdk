@@ -431,6 +431,32 @@ body:has(.work-page-shell),
   text-align: center;
 }
 
+@media (min-width: 1101px) {
+  .consultation-services,
+  .consultation-services__canvas {
+    /* Match Home's close chapter handoff: once the statement has landed,
+       the next section should arrive without a viewport-sized blank tail. */
+    min-height: clamp(35rem, 66svh, var(--desktop-section-block));
+  }
+
+  .consultation-services__items {
+    margin-top: clamp(1.7rem, 2.4cqi, 2.8rem);
+    padding-block: clamp(1.15rem, 1.6cqi, 1.9rem);
+  }
+
+  .consultation-services__statement {
+    /* Keep the conclusion clearly below the focused green service field. */
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(2.15rem, 2.9cqi, 3.45rem);
+  }
+
+  .consultation-services__content {
+    /* Pull the whole consultation composition upward so the concluding
+       statement has a real lower runway instead of clipping at section end. */
+    top: clamp(.65rem, 1cqi, 1.2rem);
+  }
+}
 
 @media (max-width: 1100px) {
   .consultation-services {
@@ -477,6 +503,341 @@ body:has(.work-page-shell),
   .consultation-services__item p { font-size: 12px; line-height: 1.5; }
   .consultation-services__item:last-child { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
   .consultation-services__statement { margin-top: 43px; font-size: 16px; }
+}
+
+/* Sustainable design practices -----------------------------------------
+ * A true circular orbit sits inside the same measured editorial canvas as
+ * the hero and consultation section. The pills overlap its edge by design,
+ * with no decorative underline beneath either side title. */
+.design-principles {
+  position: relative;
+  width: 100%;
+  min-height: max(100svh, var(--desktop-section-block));
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+.design-principles__canvas {
+  --design-side-width: min(24.5cqi, 29rem);
+  position: relative;
+  display: grid;
+  width: var(--desktop-section-inline);
+  min-height: max(100svh, var(--desktop-section-block));
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 2.5cqi, 3rem);
+  container-type: inline-size;
+}
+
+@media (min-width: 1101px) {
+  .design-principles,
+  .design-principles__canvas {
+    /* Keep the chapter as close to the consultation conclusion as the home
+       page sections: it is a normal flowing composition, not a pinned scene. */
+    min-height: max(100svh, var(--desktop-section-block));
+  }
+
+  .design-principles {
+    overflow: visible;
+  }
+
+  .design-principles__canvas {
+    box-sizing: border-box;
+    align-items: start;
+    /* Lift the editorial horizon several rem so the two side columns begin
+       shortly after “We listen. Then we advise.” */
+    padding-top: clamp(.75rem, 1.15cqi, 1.35rem);
+  }
+
+  .design-principles__title,
+  .design-principles__statement {
+    position: static;
+    align-self: start;
+    margin: 0;
+    /* These are ordinary document-flow columns: neither stays pinned while
+       the visitor moves through the orbit. */
+    transform: none;
+  }
+
+  .design-principles__orbit-stage {
+    align-self: start;
+  }
+}
+
+.design-principles__title,
+.design-principles__statement {
+  z-index: 1;
+  margin: 0;
+  color: #241c14;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: var(--work-page-display-size, clamp(1.25rem, 1.78cqi, 2.375rem));
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.18;
+  /* Align both side statements to the top edge of the circle, rather than
+     the centre of its larger pill stage. */
+  transform: translateY(clamp(-17rem, -15cqi, -13rem));
+}
+
+.design-principles__title {
+  justify-self: end;
+  width: var(--design-side-width);
+}
+
+.design-principles__title h2 { margin: 0; font: inherit; }
+
+.design-principles__statement {
+  justify-self: start;
+  width: var(--design-side-width);
+}
+
+.design-principles__statement-title { margin: 0; font: inherit; }
+
+.design-principles__brief {
+  margin: clamp(1.25rem, 1.75cqi, 2rem) 0 0;
+  color: #241c14;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.72rem, .9cqi, 1.05rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.48;
+}
+
+.design-principles__orbit-stage {
+  --design-orbit-size: min(32cqi, 37.8rem);
+  --design-pill-width: min(10.25cqi, 12.15rem);
+  position: relative;
+  justify-self: center;
+  width: calc(var(--design-orbit-size) + var(--design-pill-width));
+  height: calc(var(--design-orbit-size) + var(--design-pill-width));
+}
+
+.design-principles__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: var(--design-orbit-size);
+  height: var(--design-orbit-size);
+  transform: translate(-50%, -50%);
+}
+
+.design-principles__selection-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--selection-color);
+  animation: design-principles-fill-reveal .7s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.design-principles__centre-detail {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: min(62%, 19rem);
+  color: var(--selection-ink, #fffdf5);
+  place-content: center;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  animation: design-principles-detail-reveal .58s .16s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.design-principles__centre-detail h3,
+.design-principles__centre-detail p { margin: 0; color: inherit; }
+
+.design-principles__centre-detail h3 {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.95rem, 1.32cqi, 1.56rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+.design-principles__centre-detail p {
+  margin-top: clamp(.65rem, .9cqi, 1rem);
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.68rem, .85cqi, 1rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.42;
+}
+
+.design-principles.is-practice-exiting .design-principles__selection-fill {
+  animation: design-principles-fill-conceal .56s cubic-bezier(.65, 0, .8, .25) both !important;
+}
+
+.design-principles.is-practice-exiting .design-principles__centre-detail {
+  animation: design-principles-detail-conceal .4s cubic-bezier(.65, 0, .8, .25) both;
+}
+
+/* Exit owns the full interaction surface until the fill has completely
+   cleared; this prevents a pointer resting near an orbiting tile from
+   starting another selection mid-conceal. */
+.design-principles.is-practice-exiting .design-principles__pills { pointer-events: none; }
+
+@keyframes design-principles-fill-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes design-principles-detail-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes design-principles-fill-conceal {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes design-principles-detail-conceal {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 100% 0 0); }
+}
+
+.design-principles__orbit-rotor {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: clamp(1.5px, .16cqi, 2.5px) dashed #241c14;
+  border-radius: 50%;
+}
+
+.design-principles__pills {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.design-principles__pill-anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--orbit-angle)) translateY(calc(var(--design-orbit-size) / -2));
+  transition: opacity .28s ease;
+}
+
+.design-principles__pill {
+  --counter-turn: 0deg;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  box-sizing: border-box;
+  width: var(--design-pill-width);
+  min-height: clamp(4.25rem, 5.3cqi, 6.15rem);
+  padding: clamp(.48rem, .62cqi, .72rem) clamp(.65rem, .82cqi, .95rem);
+  border: clamp(2px, .22cqi, 3px) solid var(--pill-accent);
+  border-radius: 999px;
+  background: #f3f4ec;
+  box-shadow: 0 clamp(.25rem, .45cqi, .55rem) clamp(.7rem, 1.05cqi, 1.2rem) rgb(36 28 20 / .1);
+  place-content: center;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(calc(var(--counter-angle) + var(--counter-turn)));
+  transition: transform .24s ease, box-shadow .24s ease;
+  cursor: pointer;
+}
+
+.design-principles__pill span {
+  color: #241c14;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.76rem, .98cqi, 1.16rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+
+.design-principles__pill:is(:hover, :focus-visible) {
+  box-shadow: 0 clamp(.4rem, .65cqi, .75rem) clamp(1rem, 1.45cqi, 1.7rem) rgb(36 28 20 / .17);
+  outline: none;
+}
+
+.design-principles.is-practice-active .design-principles__pill-anchor { opacity: .18; }
+.design-principles.is-practice-active .design-principles__pill-anchor.is-active { opacity: 1; }
+
+@media (min-width: 1101px) {
+  /* Override the initial desktop composition's upward offset. The canvas
+     padding above establishes the shared, raised editorial horizon instead. */
+  .design-principles__title,
+  .design-principles__statement { transform: none; }
+}
+
+@media (max-width: 1100px) {
+  .design-principles {
+    min-height: 0;
+    padding: 68px 28px 80px;
+  }
+
+  .design-principles__canvas {
+    display: flex;
+    width: min(100%, 860px);
+    min-height: 0;
+    flex-direction: column;
+    gap: 42px;
+  }
+
+  .design-principles__title,
+  .design-principles__statement {
+    width: min(100%, 610px);
+    font-size: clamp(27px, 7.6vw, 39px);
+    text-align: center;
+    transform: none;
+  }
+
+  .design-principles__title { justify-self: auto; }
+  .design-principles__statement { justify-self: auto; }
+  .design-principles__brief { margin-top: 18px; font-size: clamp(15px, 2.15vw, 17px); }
+
+  .design-principles__orbit-stage {
+    --design-orbit-size: min(51vw, 31rem);
+    --design-pill-width: min(17.5vw, 10rem);
+  }
+
+  .design-principles__centre-detail { width: min(56%, 18rem); }
+}
+
+@media (max-width: 700px) {
+  .design-principles { padding: 52px 20px 64px; }
+  .design-principles__canvas { gap: 34px; }
+
+  .design-principles__title,
+  .design-principles__statement {
+    width: min(100%, 350px);
+    font-size: clamp(20px, 5.45vw, 25px);
+    line-height: 1.2;
+  }
+
+  .design-principles__brief { margin-top: 14px; font-size: 14px; line-height: 1.5; }
+
+  .design-principles__orbit-stage {
+    --design-orbit-size: min(72vw, 19.5rem);
+    --design-pill-width: min(28vw, 7.55rem);
+  }
+
+  .design-principles__pill {
+    width: var(--design-pill-width);
+    min-height: clamp(3.85rem, 16.5vw, 4.65rem);
+    padding: .42rem .5rem;
+    border-width: 2px;
+    border-radius: 999px;
+  }
+
+  .design-principles__pill span { font-size: clamp(.61rem, 3.15vw, .77rem); }
+  .design-principles__centre-detail { width: 60%; }
+  .design-principles__centre-detail h3 { font-size: clamp(.76rem, 3.85vw, .95rem); }
+  .design-principles__centre-detail p { margin-top: .45rem; font-size: clamp(.52rem, 2.65vw, .68rem); line-height: 1.32; }
 }
 
 
