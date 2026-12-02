@@ -10,6 +10,7 @@ import consultationDesignGlyph from '../assets/consultation-glyph-design.webp'
 import consultationWasteGlyph from '../assets/consultation-glyph-waste.webp'
 import consultationPolicyGlyph from '../assets/consultation-glyph-policy.webp'
 import { Brand, DesktopNav, MobileNav } from '../components/SiteNavigation'
+import { SiteFooter } from '../components/SiteFooter'
 import '../styles/work-page.css'
 
 const workPageCategories = [
@@ -43,6 +44,34 @@ const sustainableDesignPractices = [
   { title: 'Material optimisation', copy: 'Using reclaimed and local materials, reducing waste, right-sizing structures', angle: '205.7143deg', counterAngle: '-205.7143deg', accent: '#b97000', ink: '#fffdf5' },
   { title: 'Design for deconstruction', copy: 'Buildings designed so materials can be easily recovered at end of life', angle: '257.1429deg', counterAngle: '-257.1429deg', accent: '#737a00', ink: '#fffdf5' },
   { title: 'Climate-resilient construction', copy: 'Flood-resistant foundations, ventilation for heat, durable materials for extreme weather', angle: '308.5714deg', counterAngle: '-308.5714deg', accent: '#405615', ink: '#fffdf5' },
+]
+
+const deconstructionCarouselSlides = [
+  {
+    eyebrow: 'Deconstruction & Material Recovery',
+    wheel: <>Planning to<br />demolish a<br /><em>building?</em></>,
+    body: 'Choose deconstruction instead. We carefully dismantle structures for optimum material recovery, recovering doors, windows, timber, steel, masonry, sanitaryware, and roofing, keeping high-value waste out of landfills and the Nairobi River Basin.',
+  },
+  {
+    eyebrow: 'Community Rebuilding',
+    wheel: <>Turning reclaimed<br />materials into<br /><em>community infrastructure.</em></>,
+    body: <>We turn reclaimed materials into community infrastructure. Our first major project is rebuilding the entire <strong>Foundation of Hope Youth Centre in Kibera,</strong> a safe space for over 300 vulnerable children and youth.</>,
+  },
+  {
+    eyebrow: 'Circular Economy Workshops — C&D waste management',
+    wheel: <><em>Training is<br />transformation.</em></>,
+    body: 'Co-hosted in partnership with the Paragon Institute of Innovation (USA) and a coalition of technical organisations, our workshops deliver hands-on waste literacy training for local youth, women, waste pickers, and university students.',
+  },
+  {
+    eyebrow: 'Engineering for Social Justice and Peace (ESJP) Forums',
+    wheel: <>Dismantling<br />professional<br /><em>hierarchies.</em></>,
+    body: 'We design and host localized dialogue spaces that dismantle professional hierarchies. These forums bring corporate builders, academics, grassroots organizers, and informal waste-fixers to the same table to challenge top-down blueprints and co-create equitable urban spaces.',
+  },
+  {
+    eyebrow: 'PISDK ReUse Hub',
+    wheel: <>Where reclaimed<br />materials find<br /><em>new life.</em></>,
+    body: 'A retail outlet for affordable reclaimed building materials. Our prices are not guessed, they are co-created with the Kibera community members. (Opening soon)',
+  },
 ]
 
 function WorkHeroVisual({ className, image, label }) {
@@ -106,12 +135,11 @@ function ConsultationServiceIcon({ type }) {
 function ConsultationServices() {
   return (
     <section id="consultation-services" className="consultation-services" aria-labelledby="consultation-services-title">
-      <div className="consultation-services__backdrop" aria-hidden="true" />
       <div className="consultation-services__canvas">
+        <div className="consultation-services__backdrop" aria-hidden="true" />
         <div className="consultation-services__content">
           <header className="consultation-services__header">
             <h2 id="consultation-services-title">Consultation Services</h2>
-            <span aria-hidden="true" />
             <p>We offer professional consultation to contractors, developers, county governments, NGOs, and companies who want to build more sustainably, but do not know where to start.</p>
           </header>
           <div className="consultation-services__items">
@@ -170,7 +198,7 @@ function SustainableDesignPractices({ orbitMotionRef }) {
     <section id="sustainable-design-practices" className={`design-principles${activePractice ? ' is-practice-active' : ''}${isPracticeExiting ? ' is-practice-exiting' : ''}`} aria-labelledby="design-principles-title">
       <div className="design-principles__canvas">
         <header className="design-principles__title">
-          <h2 id="design-principles-title">Sustainable Design &amp;<br />Construction Practices</h2>
+          <h2 id="design-principles-title"><span>Sustainable Design &amp;</span><br /><span>Construction Practices</span></h2>
           <p className="design-principles__brief">We review your plans. We walk your site. We ask questions. Then we give you honest, practical advice. What works in one place may not work in another. We tailor everything.</p>
         </header>
 
@@ -229,9 +257,128 @@ function SustainableDesignPractices({ orbitMotionRef }) {
         </div>
 
         <aside className="design-principles__statement">
-          <p className="design-principles__statement-title">Building better. Not<br />just greener. Smarter.</p>
+          <p className="design-principles__statement-title"><span>Building better. Not</span><br /><span>just greener. Smarter.</span></p>
           <p className="design-principles__brief">We help clients move beyond “green” buzzwords to practical, cost-effective, and climate-appropriate design and construction.</p>
         </aside>
+      </div>
+    </section>
+  )
+}
+
+function DeconstructionCarousel() {
+  const sectionRef = useRef(null)
+  const viewportRef = useRef(null)
+  const trackRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const viewport = viewportRef.current
+    const track = trackRef.current
+    if (!section || !viewport || !track) return undefined
+
+    const media = gsap.matchMedia()
+    /* Pinning is reserved for the full desktop canvas. At elevated browser
+       zooms (and tablets), the regular vertical layout remains more stable
+       than a cramped horizontal pin. */
+    media.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
+      const wheels = Array.from(track.querySelectorAll('.deconstruction-carousel__wheel'))
+      /* Copy stays upright for reading; the lime base stripe remains part of
+         the physical wheel and therefore rolls with it. */
+      const wheelLabels = Array.from(track.querySelectorAll('.deconstruction-carousel__wheel > p'))
+      const rightRail = section.parentElement?.querySelector('.consultation-services__content')
+      const rightInset = () => rightRail
+        ? Math.max(0, viewport.getBoundingClientRect().right - rightRail.getBoundingClientRect().right)
+        : 0
+      /* The visible scroll window is intentionally asymmetric: open at the
+         left viewport edge, bounded at the shared right content rail. */
+      const travel = () => Math.max(0, track.scrollWidth - (viewport.clientWidth - rightInset()))
+      const wheelTurns = () => {
+        const wheelSize = wheels[0]?.getBoundingClientRect().width || 1
+        return -(travel() / (Math.PI * wheelSize)) * 360
+      }
+
+      /* Pin only the visual viewport. The track and every wheel use GPU
+         transforms, while a short scrub gives the rolling motion weight. */
+      gsap.set(wheels, { transformOrigin: '50% 50%', willChange: 'transform' })
+      gsap.set(wheelLabels, { transformOrigin: '50% 50%', willChange: 'transform' })
+      gsap.set(track, { willChange: 'transform' })
+      const journey = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          /* The canvas meets the viewport at its natural document position.
+             Pinning at that same top edge avoids a vertical correction jump. */
+          start: 'top top',
+          end: () => `+=${Math.max(window.innerHeight * 1.65, travel() * .92)}`,
+          pin: viewport,
+          scrub: .28,
+          anticipatePin: 1,
+          fastScrollEnd: true,
+          invalidateOnRefresh: true,
+        },
+      })
+      journey
+        .to(track, { x: () => -travel(), ease: 'none', duration: 1 }, 0)
+        .to(wheels, { rotation: () => wheelTurns(), ease: 'none', duration: 1 }, 0)
+        .to(wheelLabels, { rotation: () => -wheelTurns(), ease: 'none', duration: 1 }, 0)
+
+      return () => {
+        journey.kill()
+        gsap.set([track, ...wheels, ...wheelLabels], { clearProps: 'transform,willChange' })
+      }
+    })
+
+    media.add('(max-width: 700px) and (prefers-reduced-motion: no-preference)', () => {
+      const banners = Array.from(track.querySelectorAll('.deconstruction-carousel__banner'))
+      const animations = banners.map((banner) => {
+        const wheel = banner.querySelector('.deconstruction-carousel__wheel')
+        const label = wheel?.querySelector('p')
+        if (!wheel || !label) return null
+
+        /* Mobile remains document-flow for performance. Each wheel rolls a
+           short distance into its already-laid-out position as its story
+           enters the viewport—no pinning, reflow, or scroll scrub needed. */
+        gsap.set(wheel, { x: -72, rotation: -300, transformOrigin: '50% 50%', willChange: 'transform' })
+        gsap.set(label, { rotation: 300, transformOrigin: '50% 50%', willChange: 'transform' })
+        return gsap.timeline({
+          scrollTrigger: {
+            trigger: banner,
+            start: 'top 82%',
+            toggleActions: 'play none none reverse',
+          },
+        })
+          .to(wheel, { x: 0, rotation: 0, duration: .72, ease: 'power2.out' }, 0)
+          .to(label, { rotation: 0, duration: .72, ease: 'power2.out' }, 0)
+      }).filter(Boolean)
+
+      return () => {
+        animations.forEach((animation) => animation.kill())
+        const mobileWheels = Array.from(track.querySelectorAll('.deconstruction-carousel__wheel'))
+        const mobileLabels = Array.from(track.querySelectorAll('.deconstruction-carousel__wheel > p'))
+        gsap.set([...mobileWheels, ...mobileLabels], { clearProps: 'transform,willChange' })
+      }
+    })
+
+    return () => media.revert()
+  }, [])
+
+  return (
+    <section ref={sectionRef} className="deconstruction-carousel" aria-labelledby="deconstruction-carousel-title">
+      <div className="deconstruction-carousel__canvas" ref={viewportRef}>
+        <div className="deconstruction-carousel__track" ref={trackRef}>
+          {deconstructionCarouselSlides.map((slide, index) => (
+          <article className="deconstruction-carousel__banner" key={slide.eyebrow}>
+            <div className="deconstruction-carousel__wheel" aria-hidden="true">
+              <p>{slide.wheel}</p>
+              <span />
+            </div>
+            <div className="deconstruction-carousel__copy">
+              <p className="deconstruction-carousel__eyebrow" id={index === 0 ? 'deconstruction-carousel-title' : undefined}>{slide.eyebrow}</p>
+              <p className="deconstruction-carousel__body">{slide.body}</p>
+              <a className="deconstruction-carousel__cta" href="#consultation-services">Learn more <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -243,13 +390,17 @@ function useConsultationFocus(sectionRef) {
     if (!page) return undefined
 
     const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    /* The expanding desktop field is an editorial enhancement. Compact
+       layouts use a stable document-flow service grid instead, avoiding both
+       unnecessary scroll work and a clipped mobile backdrop. */
+    media.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
       const section = page.querySelector('.consultation-services')
       const backdrop = page.querySelector('.consultation-services__backdrop')
+      const content = page.querySelector('.consultation-services__content')
       const header = page.querySelector('.consultation-services__header')
       const items = page.querySelector('.consultation-services__items')
       const statement = page.querySelector('.consultation-services__statement')
-      if (!section || !backdrop || !header || !items || !statement) return undefined
+      if (!section || !backdrop || !content || !header || !items || !statement) return undefined
 
       const finalTheme = {
         '--consultation-heading-color': '#241c14',
@@ -267,13 +418,16 @@ function useConsultationFocus(sectionRef) {
       }
       const focusClip = () => {
         const backdropBox = backdrop.getBoundingClientRect()
+        const contentBox = content.getBoundingClientRect()
         const itemsBox = items.getBoundingClientRect()
-        const gutter = Math.max(18, Math.min(itemsBox.width * .022, 38))
+        const verticalGutter = Math.max(18, Math.min(itemsBox.width * .022, 38))
         const toPercent = (value, size) => Math.max(0, Math.min(100, (value / size) * 100))
-        const top = toPercent(itemsBox.top - backdropBox.top - gutter, backdropBox.height)
-        const right = toPercent(backdropBox.right - itemsBox.right - gutter, backdropBox.width)
-        const bottom = toPercent(backdropBox.bottom - itemsBox.bottom - gutter, backdropBox.height)
-        const left = toPercent(itemsBox.left - backdropBox.left - gutter, backdropBox.width)
+        const top = toPercent(itemsBox.top - backdropBox.top - verticalGutter, backdropBox.height)
+        /* The field hugs the shared content rails horizontally, while the
+           vertical edges still focus tightly around the service row. */
+        const right = toPercent(backdropBox.right - contentBox.right, backdropBox.width)
+        const bottom = toPercent(backdropBox.bottom - itemsBox.bottom - verticalGutter, backdropBox.height)
+        const left = toPercent(contentBox.left - backdropBox.left, backdropBox.width)
         return `inset(${top}% ${right}% ${bottom}% ${left}% round 3.5rem)`
       }
       const restoreTheme = () => Object.keys(finalTheme).forEach((property) => section.style.removeProperty(property))
@@ -501,6 +655,8 @@ export default function WorkPage() {
       </section>
       <ConsultationServices />
       <SustainableDesignPractices orbitMotionRef={orbitMotionRef} />
+      <DeconstructionCarousel />
+      <SiteFooter />
     </main>
   )
 }

@@ -307,11 +307,14 @@ body:has(.work-page-shell),
  * with the services contained inside the shared measured canvas. */
 .consultation-services {
   --consultation-heading-color: #241c14;
-  --consultation-rule-color: rgb(36 28 20 / .42);
   --consultation-copy-color: #241c14;
   --consultation-item-heading-color: #fffdf5;
   --consultation-item-copy-color: rgb(255 253 245 / .78);
   --consultation-statement-color: #241c14;
+  /* One measured field governs both the green focus canvas and the content
+     it contains, keeping their vertical edges aligned on every desktop. */
+  --consultation-content-left: clamp(2rem, 3.5cqi, 4rem);
+  --consultation-content-right: clamp(11rem, 15cqi, 17rem);
   position: relative;
   width: 100%;
   min-height: var(--desktop-section-block);
@@ -337,7 +340,7 @@ body:has(.work-page-shell),
   z-index: 0;
   inset: 0;
   background: radial-gradient(circle at 50% 38%, #175a3d 0%, var(--deep-navy-green) 72%);
-  clip-path: inset(31% 3.5% 35% 3.5% round 3.5rem);
+  clip-path: inset(27.5% var(--consultation-content-right) 30% var(--consultation-content-left) round 3.5rem);
   will-change: clip-path;
 }
 
@@ -345,9 +348,10 @@ body:has(.work-page-shell),
   position: absolute;
   /* Match Home's tighter between-section handoff: this is a continuation of
      the Work story, not a separate landing screen. */
-  top: clamp(2.75rem, 3.6cqi, 4.5rem);
-  left: clamp(2rem, 3.5cqi, 4rem);
-  width: min(78cqi, calc(100% - clamp(2rem, 3.5cqi, 4rem) - clamp(11rem, 15cqi, 17rem)));
+  top: clamp(1.25rem, 2.1cqi, 2.6rem);
+  right: var(--consultation-content-right);
+  left: var(--consultation-content-left);
+  width: auto;
   color: #241c14;
 }
 
@@ -365,17 +369,9 @@ body:has(.work-page-shell),
   line-height: 1.18;
 }
 
-.consultation-services__header > span {
-  display: block;
-  width: min(12.6cqi, 14.9rem);
-  height: 1px;
-  margin: clamp(1.05rem, 1.45cqi, 1.7rem) auto clamp(1.15rem, 1.6cqi, 1.9rem);
-  background: var(--consultation-rule-color);
-}
-
 .consultation-services__header p {
   max-width: min(55cqi, 65rem);
-  margin: 0 auto;
+  margin: clamp(.75rem, 1.05cqi, 1.25rem) auto 0;
   color: var(--consultation-copy-color);
   font-family: 'Montserrat', Arial, sans-serif;
   font-size: clamp(1rem, 1.23cqi, 1.45rem);
@@ -387,10 +383,10 @@ body:has(.work-page-shell),
 .consultation-services__items {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(.85rem, 1.45cqi, 1.7rem);
+  gap: clamp(1.2rem, 1.8cqi, 2.2rem);
   /* A clear editorial pause gives the focused green field room to arrive. */
-  margin-top: clamp(2.45rem, 3.35cqi, 3.9rem);
-  padding: clamp(1.65rem, 2.2cqi, 2.6rem) clamp(1.1rem, 1.65cqi, 1.9rem);
+  margin-top: clamp(2rem, 2.75cqi, 3.25rem);
+  padding: clamp(1.85rem, 2.45cqi, 2.9rem) clamp(1.5rem, 2.15cqi, 2.55rem);
 }
 
 .consultation-services__item {
@@ -404,10 +400,26 @@ body:has(.work-page-shell),
   aspect-ratio: 1;
   margin: 0 auto clamp(.8rem, 1.15cqi, 1.3rem);
   place-items: center;
-  border: 1px solid rgb(255 253 245 / .18);
+  border: 1px solid rgb(12 64 48 / .1);
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffb77f 0%, #efa06b 65%, #d77d50 100%);
-  box-shadow: 0 .28rem .85rem rgb(0 39 25 / .2);
+  background: var(--ring-warm);
+  box-shadow: 0 .28rem .85rem rgb(0 39 25 / .16);
+}
+
+/* Reuse the Home Get Involved circle palette rather than the previous brown
+ * icon treatment. The varied discs give the five consultation columns an
+ * even visual cadence against the deep-green focus field. */
+.consultation-services__item:nth-child(2) .consultation-services__icon {
+  background: radial-gradient(circle at 43% 31%, #d5e8bd, #bdd9a3 72%, #a8ca91);
+}
+.consultation-services__item:nth-child(3) .consultation-services__icon {
+  background: radial-gradient(circle at 40% 30%, #fffdf3, #edf1df 78%, #dce6ca);
+}
+.consultation-services__item:nth-child(4) .consultation-services__icon {
+  background: radial-gradient(circle at 42% 30%, #d6e9bc, #bbd89e 70%, #a7c98b);
+}
+.consultation-services__item:nth-child(5) .consultation-services__icon {
+  background: radial-gradient(circle at 40% 30%, #fffdf3, #edf1df 78%, #dce6ca);
 }
 
 .consultation-services__icon img {
@@ -458,7 +470,9 @@ body:has(.work-page-shell),
   }
 
   .consultation-services__items {
-    margin-top: clamp(1.7rem, 2.4cqi, 2.8rem);
+    /* Give the introductory brief a deliberate pause before the green
+       services field begins. The backdrop follows this grid's top edge. */
+    margin-top: clamp(4.15rem, 4.7cqi, 5rem);
     padding-block: clamp(1.15rem, 1.6cqi, 1.9rem);
   }
 
@@ -472,7 +486,7 @@ body:has(.work-page-shell),
   .consultation-services__content {
     /* Pull the whole consultation composition upward so the concluding
        statement has a real lower runway instead of clipping at section end. */
-    top: clamp(.65rem, 1cqi, 1.2rem);
+    top: clamp(.45rem, .65cqi, .75rem);
   }
 }
 
@@ -490,14 +504,26 @@ body:has(.work-page-shell),
   .consultation-services__content {
     position: relative;
     top: auto;
+    right: auto;
     left: auto;
     width: min(100%, 840px);
     margin: 0 auto;
   }
 
+  /* On compact screens the services field belongs to the grid itself. This
+     avoids carrying the desktop's absolutely clipped backdrop into a
+     document-flow layout and keeps the full green canvas reliably visible. */
+  .consultation-services__backdrop { display: none; }
+
   .consultation-services__header h2 { font-size: clamp(27px, 7.6vw, 39px); }
   .consultation-services__header p { max-width: 780px; font-size: clamp(16px, 2.15vw, 21px); }
-  .consultation-services__items { margin-top: 43px; padding: 26px 20px; gap: 22px; }
+  .consultation-services__items {
+    margin-top: 43px;
+    padding: 26px 20px;
+    border-radius: 3rem;
+    background: radial-gradient(circle at 50% 32%, #175a3d 0%, var(--deep-navy-green) 75%);
+    gap: 22px;
+  }
   .consultation-services__item h3 { font-size: clamp(14px, 1.85vw, 18px); }
   .consultation-services__item p { font-size: clamp(11px, 1.36vw, 14px); }
 }
@@ -506,21 +532,21 @@ body:has(.work-page-shell),
   .consultation-services { padding: 20px 20px 54px; }
 
   .consultation-services__header h2 { font-size: clamp(17px, 4.8vw, 20px); }
-  .consultation-services__header > span { width: min(48vw, 180px); margin: 16px 0 18px; }
   .consultation-services__header p { font-size: 15px; line-height: 1.52; }
 
   .consultation-services__items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 18px;
-    margin-top: 38px;
-    padding: 24px 12px;
+    gap: 32px 18px;
+    margin-top: 36px;
+    padding: 30px 14px;
+    border-radius: 2.25rem;
   }
 
   .consultation-services__icon { width: 66px; margin-bottom: 11px; }
   .consultation-services__item h3 { min-height: 0; font-size: 17px; }
   .consultation-services__item p { font-size: 12px; line-height: 1.5; }
   .consultation-services__item:last-child { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
-  .consultation-services__statement { margin-top: 43px; font-size: 16px; }
+  .consultation-services__statement { margin-top: 30px; font-size: 16px; }
 }
 
 /* Sustainable design practices -----------------------------------------
@@ -537,7 +563,11 @@ body:has(.work-page-shell),
 }
 
 .design-principles__canvas {
-  --design-side-width: min(24.5cqi, 29rem);
+  /* These rails deliberately mirror the focused Consultation canvas above.
+     The orbit and its editorial side columns therefore share one measured
+     page field rather than drifting toward the navigation side. */
+  --design-content-left: clamp(2rem, 3.5cqi, 4rem);
+  --design-content-right: clamp(11rem, 15cqi, 17rem);
   position: relative;
   display: grid;
   width: var(--desktop-section-inline);
@@ -552,9 +582,9 @@ body:has(.work-page-shell),
 @media (min-width: 1101px) {
   .design-principles,
   .design-principles__canvas {
-    /* Keep the chapter as close to the consultation conclusion as the home
-       page sections: it is a normal flowing composition, not a pinned scene. */
-    min-height: max(100svh, var(--desktop-section-block));
+    /* The orbit needs a deliberate entrance from Consultation, but not a
+       viewport of unused lower runway before the horizontal chapter. */
+    min-height: clamp(42rem, 82svh, 54rem);
   }
 
   .design-principles {
@@ -566,7 +596,9 @@ body:has(.work-page-shell),
     align-items: start;
     /* Lift the editorial horizon several rem so the two side columns begin
        shortly after “We listen. Then we advise.” */
-    padding-top: clamp(.75rem, 1.15cqi, 1.35rem);
+    /* The side padding establishes the exact same rails as the consultation
+       canvas. The orbit keeps its full desktop scale independently below. */
+    padding: clamp(2.25rem, 3.25cqi, 3.75rem) var(--design-content-right) 0 var(--design-content-left);
   }
 
   .design-principles__title,
@@ -600,27 +632,40 @@ body:has(.work-page-shell),
 }
 
 .design-principles__title {
-  justify-self: end;
-  width: var(--design-side-width);
+  justify-self: start;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 27rem;
 }
 
 .design-principles__title h2 { margin: 0; font: inherit; }
 
+/* The paired display lines are intentional editorial units. Keeping each
+ * unit intact prevents a title from turning into a visually noisy 3+ line
+ * stack when the orbit changes scale. */
+.design-principles__title h2 span,
+.design-principles__statement-title span { white-space: nowrap; }
+
 .design-principles__statement {
-  justify-self: start;
-  width: var(--design-side-width);
+  justify-self: end;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 27rem;
 }
 
 .design-principles__statement-title { margin: 0; font: inherit; }
 
 .design-principles__brief {
   margin: clamp(1.25rem, 1.75cqi, 2rem) 0 0;
+  min-width: 0;
+  max-width: 100%;
   color: #241c14;
   font-family: 'Montserrat', Arial, sans-serif;
   font-size: clamp(.72rem, .9cqi, 1.05rem);
   font-weight: 500;
   letter-spacing: -.035em;
   line-height: 1.48;
+  overflow-wrap: anywhere;
 }
 
 .design-principles__orbit-stage {
@@ -630,6 +675,17 @@ body:has(.work-page-shell),
   justify-self: center;
   width: calc(var(--design-orbit-size) + var(--design-pill-width));
   height: calc(var(--design-orbit-size) + var(--design-pill-width));
+}
+
+@media (min-width: 1101px) {
+  .design-principles__orbit-stage {
+    /* Keep the orbit tied to the full editorial canvas. Its diameter must
+       not reduce merely because the text columns are aligned to inner rails.
+       This slightly smaller proportion returns useful reading width to each
+       side narrative without losing the circle's visual authority. */
+    --design-orbit-size: min(24vw, 28rem);
+    --design-pill-width: min(8vw, 9.5rem);
+  }
 }
 
 .design-principles__orbit {
@@ -856,6 +912,368 @@ body:has(.work-page-shell),
   .design-principles__centre-detail { width: 60%; }
   .design-principles__centre-detail h3 { font-size: clamp(.76rem, 3.85vw, .95rem); }
   .design-principles__centre-detail p { margin-top: .45rem; font-size: clamp(.52rem, 2.65vw, .68rem); line-height: 1.32; }
+}
+
+/* Deconstruction carousel ---------------------------------------------
+ * The next chapter keeps the shared Work-page rails but gives one service a
+ * more tactile, horizontal interaction. The wheel is deliberately native
+ * CSS so its rolling physics remain sharp at every viewport size. */
+.deconstruction-carousel {
+  --carousel-content-left: clamp(2rem, 3.5cqi, 4rem);
+  --carousel-content-right: clamp(11rem, 15cqi, 17rem);
+  position: relative;
+  width: 100%;
+  /* The carousel follows the orbit as a continuation of the same chapter,
+     not as a fresh full-screen break. */
+  min-height: clamp(34rem, 64svh, 44rem);
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+.deconstruction-carousel__canvas {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: var(--desktop-section-inline);
+  min-height: inherit;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3.4cqi, 4rem) var(--carousel-content-right) clamp(2.5rem, 4.5cqi, 5rem) var(--carousel-content-left);
+  container-type: inline-size;
+}
+
+.deconstruction-carousel__banner {
+  position: relative;
+  box-sizing: border-box;
+  min-height: clamp(21rem, 25cqi, 27rem);
+  margin-left: clamp(6rem, 8cqi, 9.5rem);
+  overflow: visible;
+  background: transparent;
+}
+
+.deconstruction-carousel__wheel {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 0;
+  display: grid;
+  width: min(27cqi, 28rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: clamp(.65rem, .85cqi, 1rem) solid #fffdf5;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #00523b 0%, #004832 58%, #003c2c 100%);
+  box-shadow: 0 1rem 0 rgb(20 62 41 / .22), 0 2.15rem 2.55rem rgb(8 27 20 / .28), inset 0 0 0 1px rgb(255 255 255 / .28);
+  color: #fffdf5;
+  place-content: center;
+  text-align: center;
+  translate: 0 -50%;
+}
+
+.deconstruction-carousel__wheel::after {
+  position: absolute;
+  right: 10%;
+  bottom: 9%;
+  left: 10%;
+  height: clamp(.3rem, .52cqi, .56rem);
+  border-radius: 999px;
+  background: #95dc4e;
+  box-shadow: 0 0 .8rem rgb(149 220 78 / .45);
+  content: '';
+}
+
+.deconstruction-carousel__wheel p {
+  position: relative;
+  z-index: 1;
+  max-width: 82%;
+  margin: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(1.65rem, 3.25cqi, 3.85rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .98;
+  text-shadow: 0 .12rem .28rem rgb(0 20 14 / .28);
+}
+
+.deconstruction-carousel__wheel em {
+  color: #99df4f;
+  font-style: normal;
+}
+
+.deconstruction-carousel__copy {
+  display: grid;
+  align-content: center;
+  min-height: inherit;
+  padding: clamp(1.5rem, 2.5cqi, 3rem) clamp(1.25rem, 2.25cqi, 2.7rem) clamp(1.5rem, 2.5cqi, 3rem) clamp(19rem, 22.5cqi, 25rem);
+}
+
+.deconstruction-carousel__eyebrow {
+  position: relative;
+  margin: 0;
+  padding-left: clamp(1.15rem, 1.7cqi, 2rem);
+  color: #0c5039;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(1.25rem, 1.72cqi, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1.04;
+}
+
+.deconstruction-carousel__eyebrow::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: clamp(.28rem, .42cqi, .48rem);
+  border-radius: 999px;
+  background: #82d748;
+  content: '';
+}
+
+.deconstruction-carousel__body {
+  max-width: 36rem;
+  margin: clamp(1.4rem, 2.15cqi, 2.4rem) 0 0;
+  color: #241c14;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(1rem, 1.42cqi, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.4;
+}
+
+.deconstruction-carousel__cta {
+  width: max-content;
+  margin-top: clamp(1.45rem, 2.1cqi, 2.5rem);
+  padding-bottom: .2rem;
+  border-bottom: 2px solid #83d84c;
+  color: #0c5039;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(.95rem, 1.2cqi, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+
+.deconstruction-carousel__cta span { margin-left: .45em; font-size: 1.25em; }
+
+.deconstruction-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(1.35rem, 2.2cqi, 2.5rem) 0 0;
+  gap: clamp(1.45rem, 2.5cqi, 3rem);
+}
+
+.deconstruction-carousel__arrow {
+  display: grid;
+  width: clamp(3.2rem, 4.15cqi, 4.8rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid #669a66;
+  border-radius: 50%;
+  background: transparent;
+  color: #075138;
+  cursor: pointer;
+  place-items: center;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.deconstruction-carousel__arrow:hover,
+.deconstruction-carousel__arrow:focus-visible {
+  background: #075138;
+  color: #fffdf5;
+  outline: none;
+  transform: scale(1.05);
+}
+
+.deconstruction-carousel__arrow svg { width: 48%; height: 48%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+
+.deconstruction-carousel__dots { display: flex; align-items: center; gap: clamp(.7rem, 1.05cqi, 1.2rem); }
+
+.deconstruction-carousel__dots button {
+  width: clamp(.55rem, .78cqi, .88rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b8d8a9;
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.deconstruction-carousel__dots button.is-active { background: #075138; transform: scale(1.12); }
+.deconstruction-carousel__dots button:focus-visible { outline: 2px solid #075138; outline-offset: 4px; }
+
+.deconstruction-carousel__peek {
+  position: absolute;
+  z-index: 1;
+  top: clamp(6rem, 10.5cqi, 12.5rem);
+  display: grid;
+  width: min(19cqi, 22rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: clamp(.48rem, .65cqi, .75rem) solid #fffdf5;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #00523b 0%, #004832 58%, #003c2c 100%);
+  box-shadow: 0 .8rem 0 rgb(20 62 41 / .16), 0 1.7rem 2rem rgb(8 27 20 / .23), inset 0 0 0 1px rgb(255 255 255 / .25);
+  color: #fffdf5;
+  place-content: center;
+  text-align: center;
+}
+
+.deconstruction-carousel__peek p {
+  display: block;
+  width: 67%;
+  margin: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(1rem, 1.68cqi, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: .98;
+  text-shadow: 0 .1rem .22rem rgb(0 20 14 / .28);
+}
+
+.deconstruction-carousel__peek em { color: #99df4f; font-style: normal; }
+
+.deconstruction-carousel__peek span {
+  position: absolute;
+  right: 14%;
+  bottom: 10%;
+  left: 14%;
+  height: clamp(.22rem, .34cqi, .38rem);
+  border-radius: 999px;
+  background: #95dc4e;
+}
+
+.deconstruction-carousel__peek--previous { left: min(-9cqi, -10rem); }
+.deconstruction-carousel__peek--next { right: min(-9cqi, -10rem); }
+
+@media (max-width: 1100px) {
+  .deconstruction-carousel { min-height: 0; padding: 76px 28px 80px; }
+  .deconstruction-carousel__canvas { width: min(100%, 860px); min-height: 0; padding: 0; }
+  .deconstruction-carousel__peek { display: none; }
+  .deconstruction-carousel__banner { min-height: 25rem; margin-left: clamp(8.5rem, 18vw, 12rem); }
+  .deconstruction-carousel__wheel { width: min(38cqi, 23rem); }
+  .deconstruction-carousel__copy { padding-left: clamp(14rem, 28cqi, 18rem); }
+}
+
+@media (max-width: 700px) {
+  .deconstruction-carousel { padding: 64px 20px 68px; }
+  .deconstruction-carousel__banner { min-height: 0; margin: 7.5rem 0 0; }
+  .deconstruction-carousel__wheel { top: 0; left: 50%; width: min(72vw, 19rem); translate: -50% -48%; }
+  .deconstruction-carousel__wheel p { font-size: clamp(1.48rem, 7.6vw, 2.1rem); }
+  /* The wheel visibly clears the text rather than sitting on its heading. */
+  .deconstruction-carousel__copy { min-height: 0; padding: clamp(11.25rem, 51vw, 14.5rem) 1.4rem 2rem; }
+  .deconstruction-carousel__eyebrow { font-size: clamp(1.2rem, 6vw, 1.5rem); }
+  .deconstruction-carousel__body { margin-top: 1.15rem; font-size: 15px; line-height: 1.5; }
+  .deconstruction-carousel__cta { margin-top: 1.45rem; font-size: 16px; }
+  .deconstruction-carousel__controls { margin-top: 2.1rem; gap: 1.35rem; }
+  .deconstruction-carousel__arrow { width: 3.25rem; }
+}
+
+/* Horizontal deconstruction journey: the card treatment above is deliberately
+ * neutralised here. Each explanation rides with its wheel on the page's own
+ * surface, preserving the Work-page content rails throughout the pinned pass. */
+@media (min-width: 1101px) {
+  .deconstruction-carousel {
+    min-height: 100svh;
+    /* Continue the preceding orbit at the same section cadence; there is no
+       standalone top runway before the horizontal scene begins. */
+    margin-top: clamp(-1.5rem, -1.25cqi, -.75rem);
+    padding: 0;
+    overflow: clip;
+  }
+
+  .deconstruction-carousel__canvas {
+    width: 100%;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* Keep the left edge completely open. Only the navigation-side edge is
+       bounded to the page rail, so incoming work never overlaps the nav. */
+    clip-path: inset(0 var(--carousel-content-right) 0 0);
+  }
+
+  .deconstruction-carousel__track {
+    display: flex;
+    /* A compact pin keeps the composition naturally centred without leaving
+       a screen of empty lower runway. */
+    align-items: center;
+    width: max-content;
+    min-height: 100svh;
+    padding: 0 var(--carousel-content-right) 0 var(--carousel-content-left);
+    gap: clamp(2.5rem, 4vw, 5rem);
+  }
+
+  .deconstruction-carousel__banner {
+    display: grid;
+    grid-template-columns: minmax(12.5rem, 17.5rem) minmax(22rem, 30rem);
+    align-items: center;
+    width: min(60vw, 56rem);
+    min-height: 0;
+    margin: 0;
+    gap: clamp(.9rem, 1.7vw, 1.85rem);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .deconstruction-carousel__wheel {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(16.5vw, 17.5rem);
+    justify-self: center;
+    translate: none;
+  }
+
+  .deconstruction-carousel__copy {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    /* Optically centre the editorial copy in the space created by the
+       departing and incoming wheels, rather than hugging its own wheel. */
+    transform: translateX(clamp(3.5rem, 5.7vw, 6.8rem));
+  }
+
+  .deconstruction-carousel__wheel p {
+    max-width: 92%;
+    font-size: clamp(.9rem, 1.05cqi, 1.38rem);
+    white-space: nowrap;
+  }
+  .deconstruction-carousel__eyebrow { font-size: var(--work-page-display-size, clamp(1.25rem, 1.78cqi, 2.375rem)); }
+  .deconstruction-carousel__body { max-width: 34rem; font-size: clamp(.9rem, 1.05cqi, 1.15rem); line-height: 1.48; }
+
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .deconstruction-carousel {
+    min-height: 0;
+    margin: 0;
+    padding: 54px 28px 68px;
+    overflow: visible;
+  }
+
+  .deconstruction-carousel__canvas {
+    width: min(100%, 860px);
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .deconstruction-carousel__track { display: grid; gap: 7rem; }
+  .deconstruction-carousel__banner { min-height: 0; margin: 8rem 0 0; }
+  .deconstruction-carousel__wheel { top: 0; left: 50%; width: min(42vw, 22rem); translate: -50% -48%; }
+  .deconstruction-carousel__copy { min-height: 0; padding: clamp(10rem, 40vw, 14rem) 2rem 2.5rem; }
+}
+
+@media (max-width: 700px) {
+  .deconstruction-carousel { min-height: 0; margin-top: 0; overflow: visible; }
+  .deconstruction-carousel__track { display: grid; gap: 7.5rem; }
+  .deconstruction-carousel__banner { min-height: 0; margin: 7.5rem 0 0; }
 }
 
 
