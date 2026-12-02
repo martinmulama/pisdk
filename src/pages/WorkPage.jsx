@@ -4,6 +4,13 @@ import brandImage from '../assets/pisdk-brand-lockup.webp'
 import workHeroBuilder from '../assets/work-hero-builder.webp'
 import workHeroMaterials from '../assets/work-hero-materials.webp'
 import workHeroCommunity from '../assets/work-hero-community.webp'
+import storyRebuiltHome from '../assets/story-rebuilt-home.webp'
+import storyDamagedHome from '../assets/story-damaged-home.webp'
+import storyReclaimedScrap from '../assets/story-reclaimed-scrap.webp'
+import impactRebuildWorker from '../assets/impact-rebuild-worker.webp'
+import storyCommunityChildren from '../assets/story-community-children.webp'
+import impactFoundationOfHope from '../assets/impact-foundation-of-hope.webp'
+import supportCauseVolunteers from '../assets/support-cause-volunteers.webp'
 import consultationStrategyGlyph from '../assets/consultation-glyph-strategy.webp'
 import consultationMaterialsGlyph from '../assets/consultation-glyph-materials.webp'
 import consultationDesignGlyph from '../assets/consultation-glyph-design.webp'
@@ -265,10 +272,94 @@ function SustainableDesignPractices({ orbitMotionRef }) {
   )
 }
 
+function SupportTheCause() {
+  const sectionRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
+    const media = gsap.matchMedia()
+    media.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
+      const rings = Array.from(section.querySelectorAll('.support-cause__ring'))
+      const cta = section.querySelector('.support-cause__cta')
+      if (rings.length !== 2 || !cta) return undefined
+
+      /* The bridge is intentionally lightweight: two transform-only moments
+         of emphasis that keep the section calm while making its photo-rings
+         feel alive as they enter the story. */
+      gsap.set(rings, { y: 32, scale: .72, transformOrigin: '50% 50%', willChange: 'transform' })
+      gsap.set(rings[0], { rotation: -24 })
+      gsap.set(rings[1], { rotation: 24 })
+      gsap.set(cta, { y: 18, clipPath: 'inset(0 100% 0 0)', willChange: 'transform,clip-path' })
+
+      const entrance = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 78%',
+          toggleActions: 'play none none reverse',
+        },
+      })
+      entrance
+        .to(rings[0], { y: 0, scale: 1, rotation: 0, duration: .72, ease: 'back.out(1.45)' }, 0)
+        .to(rings[1], { y: 0, scale: 1, rotation: 0, duration: .72, ease: 'back.out(1.45)' }, .13)
+        .to(cta, { y: 0, clipPath: 'inset(0 0% 0 0)', duration: .5, ease: 'power2.out' }, .35)
+
+      return () => {
+        entrance.kill()
+        gsap.set([...rings, cta], { clearProps: 'transform,clipPath,willChange' })
+      }
+    })
+
+    return () => media.revert()
+  }, [])
+
+  return (
+    <section ref={sectionRef} className="support-cause" aria-label="Support the cause">
+      <div className="support-cause__canvas">
+        <p className="support-cause__statement" aria-label="Support the Work.">
+          <span>Supp</span>
+          <span className="support-cause__ring support-cause__ring--warm"><img src={supportCauseVolunteers} alt="Volunteers building together" /></span>
+          <span>rt</span>
+          <span className="support-cause__the">the</span>
+          <span>W</span>
+          <span className="support-cause__ring support-cause__ring--green"><img src={storyRebuiltHome} alt="A rebuilt home" /></span>
+          <span>rk.</span>
+        </p>
+        <a className="support-cause__cta" href="/#get-involved">Get Involved <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  )
+}
+
 function DeconstructionCarousel() {
   const sectionRef = useRef(null)
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
+  const closeDetailsRef = useRef(null)
+  const [activeDetail, setActiveDetail] = useState(null)
+  const isDetailOpen = activeDetail !== null
+  const isCommunityDetail = activeDetail === 1
+  const isTrainingDetail = activeDetail === 2
+  const isEsjpDetail = activeDetail === 3
+
+  useEffect(() => {
+    if (!isDetailOpen) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setActiveDetail(null)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+    window.requestAnimationFrame(() => closeDetailsRef.current?.focus())
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isDetailOpen])
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -374,12 +465,221 @@ function DeconstructionCarousel() {
             <div className="deconstruction-carousel__copy">
               <p className="deconstruction-carousel__eyebrow" id={index === 0 ? 'deconstruction-carousel-title' : undefined}>{slide.eyebrow}</p>
               <p className="deconstruction-carousel__body">{slide.body}</p>
-              <a className="deconstruction-carousel__cta" href="#consultation-services">Learn more <span aria-hidden="true">→</span></a>
+              {index < 4 ? (
+                <button className="deconstruction-carousel__cta" type="button" onClick={() => setActiveDetail(index)}>Learn more <span aria-hidden="true">→</span></button>
+              ) : (
+                <a className="deconstruction-carousel__cta" href="#consultation-services">Learn more <span aria-hidden="true">→</span></a>
+              )}
             </div>
           </article>
           ))}
         </div>
       </div>
+      <section
+        className={`deconstruction-detail${isDetailOpen ? ' is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!isDetailOpen}
+        aria-labelledby="deconstruction-detail-title"
+      >
+        <header className="deconstruction-detail__masthead">
+          <p>{isCommunityDetail ? 'Community Rebuilding' : isTrainingDetail ? 'Circular Economy Training' : isEsjpDetail ? 'Engineering for Social Justice & Peace' : 'Deconstruction & Material Recovery'}</p>
+          <button ref={closeDetailsRef} className="deconstruction-detail__close" type="button" onClick={() => setActiveDetail(null)} tabIndex={isDetailOpen ? 0 : -1} aria-label="Close work details">×</button>
+        </header>
+        <div className="deconstruction-detail__canvas">
+          {isCommunityDetail ? (
+            <>
+              <div className="deconstruction-detail__intro">
+                <p className="deconstruction-detail__eyebrow">Co-Creating Infrastructure with Dignity, Power, and Purpose.</p>
+                <h2 id="deconstruction-detail-title">Community Rebuilding</h2>
+              </div>
+
+              <div className="deconstruction-detail__overview">
+                <p className="deconstruction-detail__label">Our Philosophy: Beyond Top-Down Building</p>
+                <div>
+                  <p>We reject the top-down “banking model” of development. Engineers and experts do not parachute into communities with pre-packaged technical blueprints. Instead, we enter into a continuous, horizontal dialogue recognizing that local residents hold critical knowledge about their own environment, spatial needs, and structural vulnerabilities.</p>
+                  <p>When communities actively participate in the <strong>Reverse-Design</strong> of their built environment, sorting materials, analyzing structural load choices, and co-designing spaces, they move from being passive recipients of aid to active co-designers of their own resilience.</p>
+                </div>
+              </div>
+
+              <div className="deconstruction-detail__process">
+                <p className="deconstruction-detail__label">Active Pilot: Foundation of Hope Youth Centre (Kibera)</p>
+                <div>
+                  <p className="deconstruction-detail__pilot-intro">Following severe seasonal rains in March 2026, structural collapse compromised the Foundation of Hope Youth Centre, a critical anchor in Kianda Village serving over 300 vulnerable youth and children.</p>
+                  <ul>
+                    <li><strong>Engineering Intervention:</strong> PISDK partnered with the CBO, Foundation of Hope, to rebuild the centre, assuming technical management while allowing the community to take charge of the rebuild. Our method: collective intelligence, community co-design, and a reverse-design model.</li>
+                    <li><strong>Circular Integration:</strong> Phase 1 reconstruction utilized 100% salvaged timber, reclaimed masonry, doors, windows, and repurposed structural steel.</li>
+                    <li><strong>An Unfolding Story:</strong> Every repaired section reveals another section in need. We are actively advancing Phase 2, which includes finishing works, interior fitting, and integrated sanitation infrastructure.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="deconstruction-detail__cta-block">
+                <p>Whether you are donating salvaged building materials, sponsoring structural elements, or providing fiscal support, your investment directly builds community dignity.</p>
+                <a href="/#get-involved" tabIndex={isDetailOpen ? 0 : -1}>Support the Foundation of Hope Rebuild <span aria-hidden="true">→</span></a>
+              </div>
+
+              <section className="deconstruction-detail__gallery" aria-labelledby="deconstruction-gallery-title">
+                <div className="deconstruction-detail__gallery-heading">
+                  <p className="deconstruction-detail__label">Gallery</p>
+                  <h3 id="deconstruction-gallery-title">A rebuilding story, shaped with community.</h3>
+                </div>
+                <div className="deconstruction-detail__gallery-grid">
+                  <figure className="deconstruction-detail__gallery-primary"><img src={impactFoundationOfHope} alt="Foundation of Hope Youth Centre in Kibera" /></figure>
+                  <figure><img src={storyCommunityChildren} alt="Young people served by community rebuilding" /></figure>
+                  <figure><img src={impactRebuildWorker} alt="A builder working with recovered materials" /></figure>
+                  <figure><img src={storyRebuiltHome} alt="A completed rebuilt home" /></figure>
+                </div>
+              </section>
+            </>
+          ) : isTrainingDetail ? (
+            <>
+              <div className="deconstruction-detail__intro">
+                <p className="deconstruction-detail__eyebrow">Equipping Local Communities with Green Construction Skills.</p>
+                <h2 id="deconstruction-detail-title">Circular Economy Training</h2>
+              </div>
+
+              <div className="deconstruction-detail__overview">
+                <p className="deconstruction-detail__label">Bridging the Skills Gap</p>
+                <div>
+                  <p>Transitioning from a linear “take-make-waste” construction sector to a circular model requires a skilled, technical workforce. Our training programs build practical, market-ready capabilities for local youth, women, and waste pickers—turning environmental management into sustainable livelihoods.</p>
+                </div>
+              </div>
+
+              <div className="deconstruction-detail__process">
+                <p className="deconstruction-detail__label">Core Training Modules</p>
+                <ul>
+                  <li><strong>Deconstruction &amp; Safety Protocols:</strong> Occupational health and safety (OHS), hazard identification, site clearance, and safe structural dismantling.</li>
+                  <li><strong>Material Sorting &amp; Quality Grading:</strong> Hands-on categorization of salvaged timber, concrete aggregates, structural steel, and architectural hardware.</li>
+                  <li><strong>Reverse-Design &amp; Upcycling:</strong> Basic carpentry, masonry, and fabrication techniques that transform salvaged waste into high-quality building components.</li>
+                  <li><strong>Micro-Entrepreneurship in Waste Streams:</strong> Managing local inventory, logistics, and digital M-Pesa transaction tracking for circular enterprise.</li>
+                </ul>
+              </div>
+
+              <div className="deconstruction-detail__impact">
+                <p className="deconstruction-detail__label">Key Impact</p>
+                <ul>
+                  <li><strong>35+ Young People Trained:</strong> Gaining practical experience on active engineering sites in Nairobi.</li>
+                  <li><strong>Pathways to Employment:</strong> Connecting trained youth directly to community construction projects and green contracting networks.</li>
+                </ul>
+              </div>
+
+              <section className="deconstruction-detail__gallery" aria-labelledby="deconstruction-gallery-title">
+                <div className="deconstruction-detail__gallery-heading">
+                  <p className="deconstruction-detail__label">Gallery</p>
+                  <h3 id="deconstruction-gallery-title">Training that grows practical opportunity.</h3>
+                </div>
+                <div className="deconstruction-detail__gallery-grid">
+                  <figure className="deconstruction-detail__gallery-primary"><img src={supportCauseVolunteers} alt="Volunteers learning through hands-on construction work" /></figure>
+                  <figure><img src={storyReclaimedScrap} alt="Materials ready for sorting and recovery" /></figure>
+                  <figure><img src={impactRebuildWorker} alt="A worker using practical building skills" /></figure>
+                  <figure><img src={storyCommunityChildren} alt="Young people supported through community work" /></figure>
+                </div>
+              </section>
+            </>
+          ) : isEsjpDetail ? (
+            <>
+              <div className="deconstruction-detail__intro">
+                <p className="deconstruction-detail__eyebrow">Engineering that advances equity, inclusion, and community empowerment.</p>
+                <h2 id="deconstruction-detail-title">Engineering for Social Justice &amp; Peace</h2>
+              </div>
+
+              <div className="deconstruction-detail__overview">
+                <p className="deconstruction-detail__label">About ESJP Kenya</p>
+                <div>
+                  <p>The <strong>Engineering for Social Justice and Peace (ESJP) Kenya Chapter</strong> is a national platform bringing together academics, practicing engineers, students, community advocates, and industry leaders.</p>
+                  <p>We explore how engineering interacts with human systems—such as housing, mobility, waste management, and water access—promoting practices that advance equity, inclusion, and community empowerment.</p>
+                </div>
+              </div>
+
+              <div className="deconstruction-detail__process">
+                <p className="deconstruction-detail__label">Core Objectives</p>
+                <ul>
+                  <li><strong>Promoting Justice-Oriented Engineering:</strong> Challenging top-down techno-centric paradigms to center human dignity and environmental ethics in technical designs.</li>
+                  <li><strong>Cross-Sector Policy Dialogue:</strong> Hosting forums, roundtables, and convenings that bring together community organizers, policymakers, and engineers.</li>
+                  <li><strong>Action Research &amp; Knowledge Exchange:</strong> Documenting grassroots engineering models and sharing best practices across global and local ESJP networks.</li>
+                </ul>
+              </div>
+
+              <div className="deconstruction-detail__impact">
+                <p className="deconstruction-detail__label">National Convenings</p>
+                <ul>
+                  <li>PISDK proudly serves as the local host and primary organizer for ESJP Kenya forums in Nairobi, fostering critical spaces where technical skills directly support community-led transformation.</li>
+                </ul>
+              </div>
+
+              <div className="deconstruction-detail__cta-block">
+                <p>Connect with a network of engineers, activists, and educators working toward justice-oriented engineering.</p>
+                <a href="/#get-involved" tabIndex={isDetailOpen ? 0 : -1}>Get Involved with ESJP Kenya <span aria-hidden="true">→</span></a>
+              </div>
+
+              <section className="deconstruction-detail__gallery" aria-labelledby="deconstruction-gallery-title">
+                <div className="deconstruction-detail__gallery-heading">
+                  <p className="deconstruction-detail__label">Gallery</p>
+                  <h3 id="deconstruction-gallery-title">Technical knowledge in service of community power.</h3>
+                </div>
+                <div className="deconstruction-detail__gallery-grid">
+                  <figure className="deconstruction-detail__gallery-primary"><img src={storyCommunityChildren} alt="Young community members in Kibera" /></figure>
+                  <figure><img src={supportCauseVolunteers} alt="People collaborating on a construction project" /></figure>
+                  <figure><img src={impactFoundationOfHope} alt="A community-led rebuilding project" /></figure>
+                  <figure><img src={impactRebuildWorker} alt="A construction worker building with recovered materials" /></figure>
+                </div>
+              </section>
+            </>
+          ) : (
+            <>
+              <div className="deconstruction-detail__intro">
+                <p className="deconstruction-detail__eyebrow">Dismantling the Past to Build a Sustainable Future.</p>
+                <h2 id="deconstruction-detail-title">Deconstruction &amp; Material Recovery</h2>
+              </div>
+
+              <div className="deconstruction-detail__overview">
+                <p className="deconstruction-detail__label">Executive Overview</p>
+                <div>
+                  <p>Demolition treats structural materials as disposable waste, sending thousands of tonnes of usable timber, steel, and masonry straight into Nairobi’s landfills and river basins. At PISDK, we replace destructive demolition with <strong>systematic, engineering-led deconstruction.</strong></p>
+                  <p>By carefully unbuilding structures, we intercept high-value construction materials at the source, test their structural integrity, and route them back into affordable community infrastructure.</p>
+                </div>
+              </div>
+
+              <div className="deconstruction-detail__process">
+                <p className="deconstruction-detail__label">Technical Process</p>
+                <ol>
+                  <li><strong>Structural Audit &amp; Salvage Assessment:</strong> Pre-deconstruction site surveys to inventory reusable materials, assess load-bearing capacity, and map safe dismantling sequences.</li>
+                  <li><strong>Precision Dismantling:</strong> Manual and low-impact mechanical recovery of timber, structural steel, doors, windows, roofing sheets, and architectural hardware.</li>
+                  <li><strong>Sorting &amp; Quality Testing:</strong> Rigorous on-site and lab sorting to evaluate material durability, safety, and re-entry potential for structural masonry and aggregates.</li>
+                  <li><strong>Local Material Banking:</strong> Cataloging salvaged assets into an open inventory to inform our “Reverse-Design” architectural frameworks.</li>
+                </ol>
+              </div>
+
+              <div className="deconstruction-detail__impact">
+                <p className="deconstruction-detail__label">Key Impact</p>
+                <ul>
+                  <li><strong>Waste Intercepted:</strong> Over 90 tonnes of construction and demolition (C&amp;D) waste diverted from urban dumpsites.</li>
+                  <li><strong>Environmental Protection:</strong> Reduced embodied carbon and river basin pollution in the Greater Nairobi Area.</li>
+                </ul>
+              </div>
+
+              <div className="deconstruction-detail__cta-block">
+                <p>Have a site prepared for renovation or demolition? Partner with PISDK to execute a circular deconstruction plan instead of a standard demolition.</p>
+                <a href="/#get-involved" tabIndex={isDetailOpen ? 0 : -1}>Request a Deconstruction Consultation <span aria-hidden="true">→</span></a>
+              </div>
+
+              <section className="deconstruction-detail__gallery" aria-labelledby="deconstruction-gallery-title">
+                <div className="deconstruction-detail__gallery-heading">
+                  <p className="deconstruction-detail__label">Gallery</p>
+                  <h3 id="deconstruction-gallery-title">Materials recovered. Communities rebuilt.</h3>
+                </div>
+                <div className="deconstruction-detail__gallery-grid">
+                  <figure className="deconstruction-detail__gallery-primary"><img src={storyDamagedHome} alt="A home ready for careful material recovery" /></figure>
+                  <figure><img src={storyReclaimedScrap} alt="Recovered construction materials" /></figure>
+                  <figure><img src={impactRebuildWorker} alt="A builder working with recovered materials" /></figure>
+                  <figure><img src={storyRebuiltHome} alt="A completed rebuilt home" /></figure>
+                </div>
+              </section>
+            </>
+          )}
+        </div>
+      </section>
     </section>
   )
 }
@@ -655,6 +955,7 @@ export default function WorkPage() {
       </section>
       <ConsultationServices />
       <SustainableDesignPractices orbitMotionRef={orbitMotionRef} />
+      <SupportTheCause />
       <DeconstructionCarousel />
       <SiteFooter />
     </main>
