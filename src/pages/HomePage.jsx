@@ -334,6 +334,12 @@ function Impact() {
           <h2 id="kianda-pilot-heading">We focus on</h2>
         </header>
 
+        <div className="impact-completed-pilot__gallery" aria-label="Kianda Village rebuild gallery">
+          <figure><img src={impactBeforeRuins} alt="The Kianda home before its rebuild" loading="lazy" decoding="async" /></figure>
+          <figure><img src={impactRebuildWorker} alt="A builder working with reclaimed materials in Kianda" loading="lazy" decoding="async" /></figure>
+          <figure><img src={impactFoundationOfHope} alt="A rebuilt community structure in Kibera" loading="lazy" decoding="async" /></figure>
+        </div>
+
         <div className="impact-completed-pilot__journey">
           <span className="impact-completed-pilot__brace impact-completed-pilot__brace--left" aria-hidden="true">(</span>
           <div className="impact-completed-pilot__narrative">
@@ -1509,8 +1515,9 @@ export default function HomePage() {
       const leftBrace = scope.querySelector('.impact-completed-pilot__brace--left')
       const rightBrace = scope.querySelector('.impact-completed-pilot__brace--right')
       const narrative = scope.querySelector('.impact-completed-pilot__narrative')
+      const gallery = scope.querySelector('.impact-completed-pilot__gallery')
 
-      if (!pilot || !leftTitle || !rightTitle || !leftBrace || !rightBrace || !narrative) return undefined
+      if (!pilot || !leftTitle || !rightTitle || !leftBrace || !rightBrace || !narrative || !gallery) return undefined
 
       // The opening state reads as a single sentence: titles alongside a
       // compact “()”. As the pinned scroll advances, the sentence opens into
@@ -1550,6 +1557,19 @@ export default function HomePage() {
         willChange: 'transform',
       })
       gsap.set(narrative, { clipPath: 'inset(0 0 100% 0)', willChange: 'clip-path' })
+      gsap.set(gallery, { clipPath: 'inset(0 50% 0 50%)', willChange: 'clip-path' })
+
+      /* Bring the visual chapter in while the pilot is still approaching the
+         viewport. This deliberately happens before the pinned scrub, so the
+         lower Kianda canvas never presents as an empty pause. */
+      const galleryReveal = gsap.timeline({
+        scrollTrigger: {
+          trigger: pilot,
+          start: 'top 95%',
+          toggleActions: 'play none none reverse',
+        },
+      })
+      galleryReveal.to(gallery, { clipPath: 'inset(0 0% 0 0%)', duration: .55, ease: 'power3.out' })
 
       const reveal = gsap.timeline({
         defaults: { ease: 'none' },
@@ -1565,15 +1585,19 @@ export default function HomePage() {
       })
 
       reveal
-        .to(leftTitle, { x: 0, y: 0, duration: .52 }, 0)
-        .to(rightTitle, { x: 0, y: 0, duration: .52 }, 0)
-        .to(leftBrace, { x: 0, y: 0, scale: 1, duration: .6 }, .04)
-        .to(rightBrace, { x: 0, y: 0, scale: 1, duration: .6 }, .04)
-        .to(narrative, { clipPath: 'inset(0 0 0% 0)', duration: .46 }, .44)
+        .to(leftTitle, { x: 0, y: 0, duration: .52 }, .25)
+        .to(rightTitle, { x: 0, y: 0, duration: .52 }, .25)
+        .to(leftBrace, { x: 0, y: 0, scale: 1, duration: .6 }, .29)
+        .to(rightBrace, { x: 0, y: 0, scale: 1, duration: .6 }, .29)
+        /* The circles retreat downward as the braces claim the same space
+           for the longer Kianda account—no opacity transition. */
+        .to(gallery, { clipPath: 'inset(100% 0 0 0)', duration: .24 }, .34)
+        .to(narrative, { clipPath: 'inset(0 0 0% 0)', duration: .42 }, .58)
 
       return () => {
+        galleryReveal.kill()
         reveal.kill()
-        gsap.set([leftTitle, rightTitle, leftBrace, rightBrace, narrative], { clearProps: 'transform,clipPath,willChange,transformOrigin' })
+        gsap.set([leftTitle, rightTitle, leftBrace, rightBrace, narrative, gallery], { clearProps: 'transform,clipPath,willChange,transformOrigin' })
       }
     })
 

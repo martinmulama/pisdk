@@ -944,13 +944,12 @@ body:has(.work-page-shell),
   }
 
   .support-cause__statement {
-    display: grid;
-    grid-template-columns: max-content max-content max-content max-content max-content max-content max-content;
-    width: 100%;
+    display: flex;
+    width: max-content;
+    max-width: 100%;
     margin: 0;
     align-items: center;
-    justify-content: space-between;
-    column-gap: clamp(.7rem, 1.15cqi, 1.35rem);
+    justify-content: center;
     color: #07513a;
     font-family: 'Montserrat', Arial, sans-serif;
     font-size: clamp(3.25rem, 4.7cqi, 5.6rem);
@@ -963,7 +962,7 @@ body:has(.work-page-shell),
   /* “the” is a separate word in the message, so it earns its own deliberate
      whitespace instead of getting visually absorbed by Support or Work. */
   .support-cause__the {
-    margin-inline: clamp(2.5rem, 4.2cqi, 5rem);
+    margin-inline: clamp(1.25rem, 1.7cqi, 2rem);
   }
 
   .support-cause__ring {
@@ -982,6 +981,13 @@ body:has(.work-page-shell),
   .support-cause__ring--warm { --support-ring: #f5a269; }
   .support-cause__ring--green { --support-ring: #a9be8e; }
 
+  /* The image discs stand in for the two “o”s. A small optical overlap keeps
+     them attached to their neighbouring letters instead of reading as isolated
+     illustrations between widely spaced word fragments. */
+  .support-cause__statement > .support-cause__ring {
+    margin-inline: clamp(-.32rem, -.2cqi, -.12rem);
+  }
+
   .support-cause__ring img {
     position: relative;
     z-index: 1;
@@ -996,11 +1002,23 @@ body:has(.work-page-shell),
   .support-cause__ring--warm img { object-position: 48% 44%; }
   .support-cause__ring--green img { object-position: 54% 54%; }
 
+  .support-cause__brief {
+    max-width: min(100%, 49rem);
+    margin: clamp(1.6rem, 2.55cqi, 2.8rem) 0 0;
+    color: #241c14;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(1rem, 1.22cqi, 1.35rem);
+    font-weight: 450;
+    letter-spacing: -.035em;
+    line-height: 1.48;
+    text-align: center;
+  }
+
   .support-cause__cta {
     display: inline-flex;
     min-width: clamp(16rem, 20cqi, 23rem);
     height: clamp(3.65rem, 4.45cqi, 5rem);
-    margin-top: clamp(2rem, 3.15cqi, 3.5rem);
+    margin-top: clamp(1.4rem, 2.15cqi, 2.5rem);
     align-items: center;
     justify-content: center;
     gap: .8em;

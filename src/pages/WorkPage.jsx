@@ -326,6 +326,7 @@ function SupportTheCause() {
           <span className="support-cause__ring support-cause__ring--green"><img src={storyRebuiltHome} alt="A rebuilt home" /></span>
           <span>rk.</span>
         </p>
+        <p className="support-cause__brief">You can get involved by donating building materials for community housing, partnering through sponsorships, volunteering with our team in Kibera, or visiting our project sites firsthand.</p>
         <a className="support-cause__cta" href="/#get-involved">Get Involved <span aria-hidden="true">→</span></a>
       </div>
     </section>

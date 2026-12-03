@@ -621,6 +621,8 @@ h1 {
 /* Completed pilot — this is deliberately part of Impact's continuous warm
    canvas. The existing first Impact chapter keeps its geometry; this next
    chapter extends the same section with a scroll-opened Kianda story. */
+.impact-completed-pilot__gallery { display: none; }
+
 @media (min-width: 1101px) {
   .impact {
     /* One viewport is the composed chapter; ScrollTrigger supplies the extra
@@ -643,6 +645,73 @@ h1 {
     width: 100%;
     min-height: var(--impact-completed-pilot-height);
   }
+
+/* A temporary visual bridge beneath the compact brace sentence. It enters
+   before the pinned sequence begins, then its mask retreats downwards as the
+   braces become the reading frame. */
+.impact-completed-pilot__gallery {
+  position: absolute;
+  z-index: 0;
+  top: 37%;
+  right: 34.5%;
+  bottom: 4%;
+  left: 13.5%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.impact-completed-pilot__gallery figure {
+  position: absolute;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: clamp(.55rem, .78cqi, .92rem) solid var(--kianda-gallery-ring, #a9be8e);
+  border-radius: 50%;
+  background: #f3f4ec;
+}
+
+.impact-completed-pilot__gallery figure:nth-child(1) {
+  --kianda-gallery-ring: #f5a269;
+  z-index: 2;
+  top: 3%;
+  left: 0;
+  width: clamp(11.5rem, 15.5cqi, 18rem);
+  aspect-ratio: 1;
+}
+
+.impact-completed-pilot__gallery figure:nth-child(2) {
+  --kianda-gallery-ring: #a9be8e;
+  z-index: 1;
+  bottom: 12%;
+  /* This matches the compact brace pair's 42.5% page-axis rather than
+     simply centring within the narrower gallery field. */
+  left: 55.77%;
+  width: clamp(20rem, 27cqi, 31rem);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+
+.impact-completed-pilot__gallery figure:nth-child(3) {
+  --kianda-gallery-ring: #f5a269;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  width: clamp(9rem, 10.5cqi, 12rem);
+  aspect-ratio: 1;
+}
+
+.impact-completed-pilot__gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.impact-completed-pilot__gallery figure:nth-child(1) img { object-position: 50% 54%; }
+.impact-completed-pilot__gallery figure:nth-child(2) img { object-position: 53% 48%; }
+.impact-completed-pilot__gallery figure:nth-child(3) img { object-position: 50% 50%; }
 
   .impact-completed-pilot__title {
     position: absolute;
@@ -682,6 +751,7 @@ h1 {
 
   .impact-completed-pilot__journey {
     position: absolute;
+  z-index: 1;
     top: 16%;
     /* Shift the full brace frame left: its midpoint aligns with the Kibera
        project's 42.5% story divider, rather than putting one brace on it. */
