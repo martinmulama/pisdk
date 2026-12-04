@@ -139,6 +139,18 @@ function ConsultationServiceIcon({ type }) {
   return <span className="consultation-services__icon" aria-hidden="true"><img src={icons[type]} alt="" /></span>
 }
 
+function MobileConsultationService({ service }) {
+  return (
+    <article className={`consultation-services__mobile-item consultation-services__mobile-item--${service.icon}`}>
+      <div className="consultation-services__mobile-circle">
+        <ConsultationServiceIcon type={service.icon} />
+        <h3>{service.title}</h3>
+      </div>
+      <p>{service.copy}</p>
+    </article>
+  )
+}
+
 function ConsultationServices() {
   return (
     <section id="consultation-services" className="consultation-services" aria-labelledby="consultation-services-title">
@@ -157,6 +169,9 @@ function ConsultationServices() {
                 <p>{service.copy}</p>
               </article>
             ))}
+          </div>
+          <div className="consultation-services__mobile-list">
+            {consultationServices.map((service) => <MobileConsultationService key={service.icon} service={service} />)}
           </div>
           <p className="consultation-services__statement">We listen. Then we advise.</p>
         </div>
@@ -766,6 +781,60 @@ function useConsultationFocus(sectionRef) {
   }, [sectionRef])
 }
 
+function useConsultationMobileReveal(sectionRef) {
+  useLayoutEffect(() => {
+    const page = sectionRef.current
+    if (!page) return undefined
+
+    const media = gsap.matchMedia()
+
+    /* Mirror Home's mobile “What we do” rhythm: each circular service knot
+       grows into place while its corresponding copy is uncovered by scroll.
+       Desktop retains its separate focused-canvas interaction above. */
+    media.add('(max-width: 700px) and (prefers-reduced-motion: no-preference)', () => {
+      const services = Array.from(page.querySelectorAll('.consultation-services__mobile-item'))
+      if (services.length !== consultationServices.length) return undefined
+
+      const animations = services.map((service) => {
+        const circle = service.querySelector('.consultation-services__mobile-circle')
+        const copy = service.querySelector(':scope > p')
+        if (!circle || !copy) return null
+
+        gsap.set(circle, { scale: .18, transformOrigin: '50% 50%', force3D: true })
+        gsap.set(copy, {
+          x: 14,
+          clipPath: 'inset(0% 100% 0% 0%)',
+          force3D: true,
+        })
+
+        return gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: service,
+            start: 'top 76%',
+            end: 'top 57%',
+            scrub: .4,
+            invalidateOnRefresh: true,
+          },
+        })
+          .to(circle, { scale: 1, duration: .24 }, 0)
+          .to(copy, { x: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: .24 }, .04)
+      }).filter(Boolean)
+
+      return () => {
+        animations.forEach((animation) => animation.kill())
+        services.forEach((service) => {
+          const circle = service.querySelector('.consultation-services__mobile-circle')
+          const copy = service.querySelector(':scope > p')
+          gsap.set([circle, copy], { clearProps: 'transform,clipPath' })
+        })
+      }
+    })
+
+    return () => media.revert()
+  }, [sectionRef])
+}
+
 function useDesignPrinciplesMotion(sectionRef, orbitMotionRef) {
   useLayoutEffect(() => {
     const page = sectionRef.current
@@ -904,6 +973,7 @@ export default function WorkPage() {
   const pageRef = useRef(null)
   const orbitMotionRef = useRef(null)
   useConsultationFocus(pageRef)
+  useConsultationMobileReveal(pageRef)
   useDesignPrinciplesMotion(pageRef, orbitMotionRef)
 
   /* Let the Work header begin naturally with the hero, then pin it after a

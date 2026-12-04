@@ -389,6 +389,11 @@ body:has(.work-page-shell),
   padding: clamp(1.85rem, 2.45cqi, 2.9rem) clamp(1.5rem, 2.15cqi, 2.55rem);
 }
 
+/* The phone service experience has its own intentionally editorial pattern.
+ * It remains out of the desktop DOM flow so the measured five-column canvas
+ * above is wholly unchanged at tablet and desktop widths. */
+.consultation-services__mobile-list { display: none; }
+
 .consultation-services__item {
   min-width: 0;
   text-align: center;
@@ -534,18 +539,112 @@ body:has(.work-page-shell),
   .consultation-services__header h2 { font-size: clamp(17px, 4.8vw, 20px); }
   .consultation-services__header p { font-size: 15px; line-height: 1.52; }
 
-  .consultation-services__items {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 18px;
-    margin-top: 36px;
-    padding: 30px 14px;
-    border-radius: 2.25rem;
+  /* Match Home's mobile “What we do” service rhythm rather than stacking a
+     compressed desktop card grid. The green field runs full-bleed within the
+     page section; each circle and explanation becomes a calm reading row. */
+  .consultation-services__items { display: none; }
+
+  .consultation-services__mobile-list {
+    position: relative;
+    display: block;
+    width: calc(100% + 40px);
+    margin: 28px -20px 0;
+    padding: 20px 0 30px;
+    overflow: hidden;
+    background: radial-gradient(circle at 39% 18%, #174b2e 0%, #0d4027 47%, #08341e 100%);
   }
 
-  .consultation-services__icon { width: 66px; margin-bottom: 11px; }
-  .consultation-services__item h3 { min-height: 0; font-size: 17px; }
-  .consultation-services__item p { font-size: 12px; line-height: 1.5; }
-  .consultation-services__item:last-child { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
+  .consultation-services__mobile-item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    align-items: center;
+    min-height: clamp(168px, 45vw, 196px);
+    margin: 0;
+    padding: 0 18px 0 12px;
+    column-gap: 6px;
+  }
+
+  .consultation-services__mobile-circle {
+    display: flex;
+    grid-column: 1;
+    flex-direction: column;
+    align-items: center;
+    /* Keep the pictogram in the upper portion of the disc so longer service
+       labels have a consistent, uncramped reading zone beneath it. */
+    justify-content: flex-start;
+    justify-self: center;
+    width: clamp(98px, 29vw, 122px);
+    height: clamp(98px, 29vw, 122px);
+    padding: 13px 8px 9px;
+    border-radius: 50%;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  .consultation-services__mobile-item--strategy .consultation-services__mobile-circle { background: var(--ring-warm); }
+  .consultation-services__mobile-item--materials .consultation-services__mobile-circle { background: radial-gradient(circle at 43% 31%, #d5e8bd, #bdd9a3 72%, #a8ca91); }
+  .consultation-services__mobile-item--design .consultation-services__mobile-circle { background: radial-gradient(circle at 40% 30%, #fffdf3, #edf1df 78%, #dce6ca); }
+  .consultation-services__mobile-item--waste .consultation-services__mobile-circle { background: radial-gradient(circle at 42% 30%, #d6e9bc, #bbd89e 70%, #a7c98b); }
+  .consultation-services__mobile-item--policy .consultation-services__mobile-circle { background: radial-gradient(circle at 41% 26%, #f8f9ed, #e9efd9 73%, #d6e2c2); }
+
+  .consultation-services__mobile-circle .consultation-services__icon {
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .consultation-services__mobile-circle .consultation-services__icon img {
+    display: block;
+    width: auto;
+    /* The source glyphs include generous transparent breathing room. Give
+       them enough physical scale to remain immediately recognisable on a
+       phone while still leaving the service title room to breathe. */
+    height: clamp(32px, 10vw, 40px);
+    object-fit: contain;
+  }
+
+  .consultation-services__mobile-circle h3 {
+    margin: 6px 0 0;
+    color: #0b3f2b;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(12px, 3.5vw, 15px);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: 1.08;
+    text-align: center;
+  }
+
+  /* This is the only multi-word service name that needs three deliberate
+     lines on a narrow handset. Its tighter measure keeps every line clear of
+     the circular edge without compromising the legibility of the other four
+     labels. */
+  .consultation-services__mobile-item--design .consultation-services__mobile-circle h3 {
+    width: 84%;
+    margin-top: 4px;
+    font-size: clamp(10.5px, 3vw, 12px);
+    letter-spacing: -.065em;
+    line-height: 1.05;
+  }
+
+  .consultation-services__mobile-item > p {
+    grid-column: 2;
+    margin: 0;
+    color: #d7e2cf;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(11px, 3.15vw, 13px);
+    font-weight: 400;
+    letter-spacing: -.02em;
+    line-height: 1.38;
+    will-change: transform, clip-path;
+  }
+
   .consultation-services__statement { margin-top: 30px; font-size: 16px; }
 }
 
