@@ -82,6 +82,28 @@
 }
 
 @media (min-width: 1101px) {
+  /* The fixed rail occupies real visual space. Reserve that space for Home's
+     measured canvases so laptop-width compositions never continue beneath the
+     navigation. Work owns its own responsive canvas and is intentionally not
+     included here. */
+  .page-shell:not(.work-page-shell) {
+    --desktop-nav-rail-width: clamp(11.75rem, 14.2vw, 15.5rem);
+    /* Percentage sizing intentionally excludes the browser's scrollbar.
+       That makes the canvas meet the rail precisely rather than leaving a
+       narrow, covered strip at the right edge on Windows/laptop browsers. */
+    --desktop-section-inline: min(calc(100% - var(--desktop-nav-rail-width)), 177.18svh);
+    --desktop-canvas-width: min(calc(100% - var(--desktop-nav-rail-width)), 177.18svh);
+  }
+
+  .page-shell:not(.work-page-shell) > :is(.hero, .what-we-do, .impact, .get-involved) {
+    margin-left: 0;
+    margin-right: var(--desktop-nav-rail-width);
+  }
+
+  .page-shell:not(.work-page-shell) > .site-footer {
+    width: calc(100% - var(--desktop-nav-rail-width));
+  }
+
   .brand {
     top: min(1.074cqi, 1.25rem);
     left: 50%;
@@ -89,6 +111,156 @@
     height: clamp(3.15rem, 3.55vw, 3.85rem);
     transform: translateX(-50%);
   }
+
+  /* Desktop navigation rail --------------------------------------------
+   * The site mark now belongs to the persistent navigation rather than
+   * competing with the hero. Phone and tablet continue to use their existing
+   * header lock-up below, untouched. */
+  .mobile-hero-header > .brand:not(.desktop-nav__brand) { display: none; }
+
+  .desktop-nav {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    width: var(--desktop-nav-rail-width, clamp(11.75rem, 14.2vw, 15.5rem));
+    min-height: 100svh;
+    padding: clamp(1.65rem, 2.3vw, 2.7rem) clamp(1rem, 1.55vw, 1.75rem) clamp(1.55rem, 2.25vw, 2.5rem);
+    border-left: 1px solid rgb(36 28 20 / .16);
+    background: rgb(243 244 236 / .98);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    text-align: center;
+  }
+
+  .desktop-nav .desktop-nav__brand {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    aspect-ratio: auto;
+    color: var(--brand-descriptor-ink);
+    transform: none;
+  }
+
+  .desktop-nav__brand .brand__lockup {
+    display: grid;
+    width: 100%;
+    height: auto;
+    grid-template-areas:
+      'emblem'
+      'wordmark'
+      'descriptor';
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    row-gap: clamp(.36rem, .52vw, .6rem);
+  }
+
+  .desktop-nav__brand .brand__emblem {
+    grid-area: emblem;
+    width: clamp(3rem, 4.1vw, 4.2rem);
+    height: clamp(3rem, 4.1vw, 4.2rem);
+    margin: 0 auto;
+  }
+
+  .desktop-nav__brand .brand__wordmark {
+    grid-area: wordmark;
+    justify-self: center;
+    font-size: clamp(1.62rem, 2.15vw, 2.28rem);
+    letter-spacing: .105em;
+  }
+
+  .desktop-nav__brand .brand__descriptor {
+    grid-area: descriptor;
+    justify-self: center;
+    width: min(100%, 11.75rem);
+    color: var(--brand-descriptor-ink);
+    font-size: clamp(.43rem, .52vw, .58rem);
+    letter-spacing: .085em;
+    line-height: 1.36;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .desktop-nav__menu {
+    display: grid;
+    width: 100%;
+    margin-top: clamp(1.85rem, 3.2vw, 3.75rem);
+    padding: clamp(1.55rem, 2.15vw, 2.45rem) 0 0 clamp(1.1rem, 1.5vw, 1.45rem);
+    border-top: 1px solid rgb(239 160 107 / .78);
+    gap: clamp(.78rem, 1.2vw, 1.35rem);
+  }
+
+  .desktop-nav .desktop-nav__menu a {
+    position: relative;
+    display: block;
+    color: var(--brand-descriptor-ink);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(.44rem, .62vw, .75rem);
+    font-weight: 500;
+    letter-spacing: .19em;
+    line-height: 1.2;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .desktop-nav__footer {
+    display: grid;
+    width: 100%;
+    margin-top: auto;
+    padding-top: clamp(1.25rem, 1.9vw, 2rem);
+    border-top: 1px solid rgb(239 160 107 / .78);
+    gap: clamp(1rem, 1.65vw, 1.55rem);
+  }
+
+  .desktop-nav__footer p {
+    margin: 0;
+    color: var(--brand-descriptor-ink);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(.45rem, .59vw, .66rem);
+    font-weight: 650;
+    letter-spacing: .13em;
+    line-height: 1.36;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .desktop-nav .desktop-nav__footer > a.desktop-nav__support {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    width: min(100%, 10.75rem);
+    min-height: clamp(2.75rem, 3.6vw, 3.4rem);
+    padding: .75rem 1.15rem;
+    border-radius: 999px;
+    background: #07513a;
+    color: #fffdf5;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(.84rem, 1.12vw, 1.08rem);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    gap: .65rem;
+  }
+
+  .desktop-nav .desktop-nav__footer > a.desktop-nav__support:hover,
+  .desktop-nav .desktop-nav__footer > a.desktop-nav__support:focus-visible {
+    background: #0c684b;
+    color: #fffdf5;
+    outline: none;
+  }
+
+  .desktop-nav__support span:last-child { font-size: 1.28em; line-height: 0; }
 }
 
 @media (min-width: 601px) and (max-width: 1100px) {

@@ -44,7 +44,10 @@
    one readable statistic at a time. */
 .preloader {
   position: fixed;
-  z-index: 20;
+  /* The desktop rail is persistent at z-index 20. The loading canvas must
+     cover it completely until the handoff begins, otherwise its right edge is
+     visibly sliced at laptop widths. */
+  z-index: 30;
   inset: 0;
   isolation: isolate;
   overflow: hidden;

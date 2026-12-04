@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import brandEmblem from '../assets/pisdk-emblem.png'
 
 const menu = ['Home', 'About us', 'Our work', 'Current pilots', 'Get involved', 'Contact']
@@ -14,9 +14,9 @@ const navigationTargets = {
   Contact: '/#contact',
 }
 
-export function Brand() {
+export function Brand({ className = '' } = {}) {
   return (
-    <a className="brand" href="/" aria-label="PISDK — Paragon Institute of Sustainable Development Kenya">
+    <a className={`brand${className ? ` ${className}` : ''}`} href="/" aria-label="PISDK — Paragon Institute of Sustainable Development Kenya">
       <span className="brand__lockup" aria-hidden="true">
         <span className="brand__descriptor">PARAGON INSTITUTE OF<br />SUSTAINABLE DEVELOPMENT KENYA</span>
         <span className="brand__emblem"><img src={brandEmblem} alt="" /></span>
@@ -27,43 +27,34 @@ export function Brand() {
 }
 
 export function DesktopNav({ initialActiveIndex = 0 } = {}) {
-  const navRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(initialActiveIndex)
-  const [navHalfHeight, setNavHalfHeight] = useState(100)
-
-  const syncNavHeight = useCallback(() => {
-    const nav = navRef.current
-    if (nav) {
-      const nextHalfHeight = nav.offsetHeight / 2
-      setNavHalfHeight((current) => Math.abs(current - nextHalfHeight) < .5 ? current : nextHalfHeight)
-    }
-  }, [])
-
-  useLayoutEffect(() => {
-    syncNavHeight()
-    window.addEventListener('resize', syncNavHeight)
-    return () => window.removeEventListener('resize', syncNavHeight)
-  }, [syncNavHeight])
 
   return (
     <nav
-      ref={navRef}
       className="desktop-nav"
       aria-label="Primary navigation"
-      style={{ '--nav-half-height': `${navHalfHeight}px` }}
     >
-      {menu.map((item, index) => (
-        <a
-          className={index === activeIndex ? 'active' : ''}
-          data-nav-index={index}
-          href={navigationTargets[item]}
-          key={item}
-          aria-current={index === activeIndex ? 'page' : undefined}
-          onClick={() => setActiveIndex(index)}
-        >
-          {item}
+      <Brand className="desktop-nav__brand" />
+      <div className="desktop-nav__menu">
+        {menu.map((item, index) => (
+          <a
+            className={index === activeIndex ? 'active' : ''}
+            data-nav-index={index}
+            href={navigationTargets[item]}
+            key={item}
+            aria-current={index === activeIndex ? 'page' : undefined}
+            onClick={() => setActiveIndex(index)}
+          >
+            {item}
+          </a>
+        ))}
+      </div>
+      <div className="desktop-nav__footer">
+        <p>Building dignity.<br />Restoring resources.</p>
+        <a className="desktop-nav__support" href="/#get-involved">
+          <span>Support</span><span aria-hidden="true">→</span>
         </a>
-      ))}
+      </div>
     </nav>
   )
 }

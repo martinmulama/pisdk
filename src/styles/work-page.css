@@ -108,9 +108,66 @@ body:has(.work-page-shell),
 }
 
 @media (min-width: 1101px) {
+  /* The fixed desktop rail is a real layout column, not an overlay. Keep the
+     Work composition inside the remaining viewport width so consultation,
+     orbit, support, carousel, and footer content never travel beneath it. */
+  .work-page-shell {
+    --desktop-nav-rail-width: clamp(11.75rem, 14.2vw, 15.5rem);
+  }
+
+  .work-page-shell > :is(
+    .work-page-hero,
+    .consultation-services,
+    .design-principles,
+    .support-cause,
+    .deconstruction-carousel,
+    .site-footer
+  ) {
+    width: calc(100% - var(--desktop-nav-rail-width));
+  }
+
+  /* The hero owns the fixed navigation. Raising its stacking context above
+     the later footer preserves the rail for the entire desktop page. */
+  .work-page-hero { z-index: 10; }
+
   .work-page-hero__canvas {
-    width: var(--desktop-section-inline);
+    width: 100%;
     min-height: max(var(--desktop-section-block), 100svh);
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* The canvas itself now ends at the rail, so the mission can use its full
+     editorial measure without being double-constrained on the right. */
+  .work-page-hero__mission {
+    width: min(
+      29cqi,
+      calc(100% - min(59.8cqi, 70.8rem) - clamp(1rem, 1.8cqi, 2rem))
+    );
+  }
+
+  .work-page-shell .consultation-services__canvas,
+  .work-page-shell .design-principles__canvas,
+  .work-page-shell .support-cause__canvas,
+  .work-page-shell .deconstruction-carousel__canvas {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* These previous right insets existed solely to dodge the old overlay.
+     With the rail reserved at the page level, symmetric content gutters use
+     the usable canvas more naturally. */
+  .work-page-shell .consultation-services,
+  .work-page-shell .design-principles__canvas,
+  .work-page-shell .deconstruction-carousel {
+    --consultation-content-right: clamp(2rem, 3.5cqi, 4rem);
+    --design-content-right: clamp(2rem, 3.5cqi, 4rem);
+    --carousel-content-right: clamp(2rem, 3.5cqi, 4rem);
+  }
+
+  .work-page-shell .support-cause__canvas {
+    padding-right: clamp(2rem, 3.5cqi, 4rem);
   }
 }
 
@@ -531,6 +588,86 @@ body:has(.work-page-shell),
   }
   .consultation-services__item h3 { font-size: clamp(14px, 1.85vw, 18px); }
   .consultation-services__item p { font-size: clamp(11px, 1.36vw, 14px); }
+}
+
+/* Tablet and small-laptop consultation layout -------------------------
+ * `.work-mobile-scroll-list` is shared with Home's services and is made
+ * visible by the tablet stylesheet.  The consultation component carries the
+ * same helper class for phone-only markup, so explicitly suppress it here;
+ * otherwise tablet renders the five-column canvas and a second green mobile
+ * service field beneath it. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .consultation-services .consultation-services__mobile-list { display: none; }
+
+  .consultation-services {
+    padding: clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 4vw, 3rem) clamp(3.5rem, 6vw, 4.5rem);
+  }
+
+  .consultation-services__header h2 {
+    font-size: clamp(1.8rem, 3.45vw, 2.3rem);
+  }
+
+  .consultation-services__header p {
+    max-width: 46rem;
+    font-size: clamp(1rem, 1.75vw, 1.15rem);
+  }
+
+  /* Six tracks let the last two cards centre beneath the first three rather
+     than leaving an unbalanced fifth narrow column at 1024px. */
+  .consultation-services__items {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.1vw, 1.6rem);
+    row-gap: clamp(2rem, 3.2vw, 2.7rem);
+    margin-top: clamp(2.5rem, 4.2vw, 3.25rem);
+    padding: clamp(1.9rem, 3.1vw, 2.55rem) clamp(1.1rem, 2.5vw, 1.85rem);
+  }
+
+  .consultation-services__item { grid-column: span 2; }
+  .consultation-services__item:nth-child(4) { grid-column: 2 / span 2; }
+  .consultation-services__item:nth-child(5) { grid-column: 4 / span 2; }
+
+  .consultation-services__icon {
+    width: clamp(4.1rem, 7.5vw, 5.35rem);
+    margin-bottom: clamp(.65rem, 1.25vw, .95rem);
+  }
+
+  .consultation-services__item h3 {
+    min-height: 2.3em;
+    font-size: clamp(.95rem, 1.65vw, 1.1rem);
+  }
+
+  .consultation-services__item p {
+    max-width: 16rem;
+    font-size: clamp(.72rem, 1.23vw, .84rem);
+    line-height: 1.46;
+  }
+
+  .consultation-services__statement {
+    margin-top: clamp(2rem, 3.2vw, 2.7rem);
+    font-size: clamp(1rem, 1.55vw, 1.15rem);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 860px) {
+  .consultation-services__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.9rem, 4vw, 2.6rem) clamp(1.4rem, 3vw, 2rem);
+    padding-inline: clamp(1.25rem, 3.5vw, 2rem);
+  }
+
+  .consultation-services__item,
+  .consultation-services__item:nth-child(4),
+  .consultation-services__item:nth-child(5) { grid-column: auto; }
+
+  .consultation-services__item:nth-child(5) {
+    grid-column: 1 / -1;
+    width: calc(50% - clamp(.7rem, 1.5vw, 1rem));
+    justify-self: center;
+  }
+
+  .consultation-services__icon { width: clamp(4.5rem, 10vw, 5.5rem); }
+  .consultation-services__item h3 { font-size: clamp(1rem, 2.1vw, 1.14rem); }
+  .consultation-services__item p { font-size: clamp(.76rem, 1.6vw, .86rem); }
 }
 
 @media (max-width: 700px) {
@@ -1646,9 +1783,10 @@ body:has(.work-page-shell),
     margin: 0;
     padding: 0;
     overflow: hidden;
-    /* Keep the left edge completely open. Only the navigation-side edge is
-       bounded to the page rail, so incoming work never overlaps the nav. */
-    clip-path: inset(0 var(--carousel-content-right) 0 0);
+    /* The page itself now ends at the reserved rail. Do not add a second
+       internal clip inset: it created a premature pale edge before the
+       navigation rather than letting the rolling scene meet it cleanly. */
+    clip-path: inset(0);
   }
 
   .deconstruction-carousel__track {
