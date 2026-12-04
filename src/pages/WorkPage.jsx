@@ -800,29 +800,55 @@ function useConsultationMobileReveal(sectionRef) {
         const copy = service.querySelector(':scope > p')
         if (!circle || !copy) return null
 
-        gsap.set(circle, { scale: .18, transformOrigin: '50% 50%', force3D: true })
-        gsap.set(copy, {
-          x: 14,
-          clipPath: 'inset(0% 100% 0% 0%)',
-          force3D: true,
-        })
-
-        return gsap.timeline({
+        /* Keep the static document-flow state fully legible. A production
+           browser can restore scroll position before it has settled its
+           mobile viewport; setting the collapsed state up front would leave
+           this important content invisible if a refresh were delayed. The
+           reveal only assumes its compact starting point as the row itself
+           crosses into the reading zone. */
+        const reveal = gsap.timeline({
+          paused: true,
           defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: service,
-            start: 'top 76%',
-            end: 'top 57%',
-            scrub: .4,
-            invalidateOnRefresh: true,
+        })
+          .fromTo(circle, { scale: .18 }, {
+            scale: 1,
+            duration: .24,
+            transformOrigin: '50% 50%',
+            force3D: true,
+            immediateRender: false,
+          }, 0)
+          .fromTo(copy, { x: 14, clipPath: 'inset(0% 100% 0% 0%)' }, {
+            x: 0,
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: .24,
+            force3D: true,
+            immediateRender: false,
+          }, .04)
+
+        const trigger = ScrollTrigger.create({
+          trigger: service,
+          start: 'top 76%',
+          end: 'top 57%',
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (self.isActive) reveal.progress(self.progress)
+          },
+          onLeave: () => reveal.progress(1),
+          onLeaveBack: () => reveal.progress(0),
+          onRefresh: (self) => {
+            if (self.progress >= 1) reveal.progress(1)
+            else if (self.isActive) reveal.progress(self.progress)
           },
         })
-          .to(circle, { scale: 1, duration: .24 }, 0)
-          .to(copy, { x: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: .24 }, .04)
+
+        return { reveal, trigger }
       }).filter(Boolean)
 
       return () => {
-        animations.forEach((animation) => animation.kill())
+        animations.forEach(({ reveal, trigger }) => {
+          reveal.kill()
+          trigger.kill()
+        })
         services.forEach((service) => {
           const circle = service.querySelector('.consultation-services__mobile-circle')
           const copy = service.querySelector(':scope > p')
