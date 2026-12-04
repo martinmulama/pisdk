@@ -140,9 +140,17 @@ function ConsultationServiceIcon({ type }) {
 }
 
 function MobileConsultationService({ service }) {
+  const homePalette = {
+    strategy: 'recovery',
+    materials: 'community',
+    design: 'training',
+    waste: 'consultation',
+    policy: 'research',
+  }[service.icon]
+
   return (
-    <article className={`consultation-services__mobile-item consultation-services__mobile-item--${service.icon}`}>
-      <div className="consultation-services__mobile-circle">
+    <article className={`work-mobile-service work-mobile-service--${homePalette} consultation-services__mobile-item consultation-services__mobile-item--${service.icon}`}>
+      <div className="work-mobile-service__circle consultation-services__mobile-circle">
         <ConsultationServiceIcon type={service.icon} />
         <h3>{service.title}</h3>
       </div>
@@ -170,7 +178,7 @@ function ConsultationServices() {
               </article>
             ))}
           </div>
-          <div className="consultation-services__mobile-list">
+          <div className="work-mobile-scroll-list consultation-services__mobile-list">
             {consultationServices.map((service) => <MobileConsultationService key={service.icon} service={service} />)}
           </div>
           <p className="consultation-services__statement">We listen. Then we advise.</p>
@@ -791,70 +799,41 @@ function useConsultationMobileReveal(sectionRef) {
     /* Mirror Home's mobile “What we do” rhythm: each circular service knot
        grows into place while its corresponding copy is uncovered by scroll.
        Desktop retains its separate focused-canvas interaction above. */
-    media.add('(max-width: 700px) and (prefers-reduced-motion: no-preference)', () => {
-      const services = Array.from(page.querySelectorAll('.consultation-services__mobile-item'))
+    media.add('(max-width: 600px) and (prefers-reduced-motion: no-preference)', () => {
+      const services = Array.from(page.querySelectorAll('.consultation-services__mobile-list .work-mobile-service'))
       if (services.length !== consultationServices.length) return undefined
 
       const animations = services.map((service) => {
-        const circle = service.querySelector('.consultation-services__mobile-circle')
+        const circle = service.querySelector('.work-mobile-service__circle')
         const copy = service.querySelector(':scope > p')
         if (!circle || !copy) return null
 
-        /* Keep the circular service marker in its safe, fully visible
-           document-flow state. The explanation, however, begins masked just
-           like Home's “What we do” rows, so it arrives with its circle rather
-           than pre-existing in the green field. */
+        /* This deliberately matches Home's MobileWorkService setup. */
+        gsap.set(circle, { scale: .18, transformOrigin: '50% 50%', force3D: true })
         gsap.set(copy, {
           x: 14,
           clipPath: 'inset(0% 100% 0% 0%)',
           force3D: true,
         })
 
-        const reveal = gsap.timeline({
-          paused: true,
+        return gsap.timeline({
           defaults: { ease: 'none' },
-        })
-          .fromTo(circle, { scale: .18 }, {
-            scale: 1,
-            duration: .24,
-            transformOrigin: '50% 50%',
-            force3D: true,
-            immediateRender: false,
-          }, 0)
-          .fromTo(copy, { x: 14, clipPath: 'inset(0% 100% 0% 0%)' }, {
-            x: 0,
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: .24,
-            force3D: true,
-            immediateRender: false,
-          }, .04)
-
-        const trigger = ScrollTrigger.create({
-          trigger: service,
-          start: 'top 76%',
-          end: 'top 57%',
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (self.isActive) reveal.progress(self.progress)
-          },
-          onLeave: () => reveal.progress(1),
-          onLeaveBack: () => reveal.progress(0),
-          onRefresh: (self) => {
-            if (self.progress >= 1) reveal.progress(1)
-            else if (self.isActive) reveal.progress(self.progress)
+          scrollTrigger: {
+            trigger: service,
+            start: 'top 76%',
+            end: 'top 57%',
+            scrub: .4,
+            invalidateOnRefresh: true,
           },
         })
-
-        return { reveal, trigger }
+          .to(circle, { scale: 1, duration: .24 }, 0)
+          .to(copy, { x: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: .24 }, .04)
       }).filter(Boolean)
 
       return () => {
-        animations.forEach(({ reveal, trigger }) => {
-          reveal.kill()
-          trigger.kill()
-        })
+        animations.forEach((animation) => animation.kill())
         services.forEach((service) => {
-          const circle = service.querySelector('.consultation-services__mobile-circle')
+          const circle = service.querySelector('.work-mobile-service__circle')
           const copy = service.querySelector(':scope > p')
           gsap.set([circle, copy], { clearProps: 'transform,clipPath' })
         })
