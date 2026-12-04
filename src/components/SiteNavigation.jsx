@@ -4,7 +4,9 @@ import brandEmblem from '../assets/pisdk-emblem.png'
 const menu = ['Home', 'About us', 'Our work', 'Current pilots', 'Get involved', 'Contact']
 
 const navigationTargets = {
-  Home: '/#top',
+  // Home is a canonical route, not an in-page anchor. Keeping it fragment-free
+  // prevents every return journey from Work from becoming `/#top`.
+  Home: '/',
   'About us': '/#about-us',
   'Our work': '/our-work',
   'Current pilots': '/#current-pilots',
@@ -14,7 +16,7 @@ const navigationTargets = {
 
 export function Brand() {
   return (
-    <a className="brand" href="/#top" aria-label="PISDK — Paragon Institute of Sustainable Development Kenya">
+    <a className="brand" href="/" aria-label="PISDK — Paragon Institute of Sustainable Development Kenya">
       <span className="brand__lockup" aria-hidden="true">
         <span className="brand__descriptor">PARAGON INSTITUTE OF<br />SUSTAINABLE DEVELOPMENT KENYA</span>
         <span className="brand__emblem"><img src={brandEmblem} alt="" /></span>

@@ -976,6 +976,42 @@ export default function WorkPage() {
   useConsultationMobileReveal(pageRef)
   useDesignPrinciplesMotion(pageRef, orbitMotionRef)
 
+  /* On a production phone load, browser chrome and web-font metrics often
+     settle a beat after the first ScrollTrigger measurement. Refresh only
+     after two rendered frames so the mobile consultation rows are evaluated
+     at their real viewport positions instead of remaining at their compact
+     animation starting state. This mirrors Home's established lifecycle. */
+  useEffect(() => {
+    let firstFrame = 0
+    let settledFrame = 0
+
+    const refreshAfterLayout = () => {
+      cancelAnimationFrame(firstFrame)
+      cancelAnimationFrame(settledFrame)
+      firstFrame = requestAnimationFrame(() => {
+        settledFrame = requestAnimationFrame(() => {
+          ScrollTrigger.refresh()
+          ScrollTrigger.update()
+        })
+      })
+    }
+
+    const viewport = window.visualViewport
+    window.addEventListener('resize', refreshAfterLayout)
+    window.addEventListener('orientationchange', refreshAfterLayout)
+    viewport?.addEventListener('resize', refreshAfterLayout)
+    document.fonts?.ready.then(refreshAfterLayout).catch(() => {})
+    refreshAfterLayout()
+
+    return () => {
+      cancelAnimationFrame(firstFrame)
+      cancelAnimationFrame(settledFrame)
+      window.removeEventListener('resize', refreshAfterLayout)
+      window.removeEventListener('orientationchange', refreshAfterLayout)
+      viewport?.removeEventListener('resize', refreshAfterLayout)
+    }
+  }, [])
+
   /* Let the Work header begin naturally with the hero, then pin it after a
      short intentional scroll. The paired canvas offset in CSS preserves the
      document geometry when it becomes fixed. */
