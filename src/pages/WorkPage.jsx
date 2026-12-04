@@ -855,13 +855,26 @@ function useDesignPrinciplesMotion(sectionRef, orbitMotionRef) {
       const rotor = page.querySelector('.design-principles__orbit-rotor')
       const pills = Array.from(page.querySelectorAll('.design-principles__pill'))
       const briefs = Array.from(page.querySelectorAll('.design-principles__brief'))
-      if (!section || !rotor || !pills.length || briefs.length !== 2) return undefined
+      const mobileEditorialBlocks = [
+        page.querySelector('.design-principles__title'),
+        page.querySelector('.design-principles__statement'),
+      ].filter(Boolean)
+      const isMobileLayout = window.matchMedia('(max-width: 600px)').matches
+      if (!section || !rotor || !pills.length || briefs.length !== 2 || mobileEditorialBlocks.length !== 2) return undefined
 
       /* The orbit advances clockwise in deliberate steps; the pills
          counter-rotate by the same amount so their labels stay readable. */
       gsap.set(rotor, { rotation: 0, transformOrigin: '50% 50%', willChange: 'transform' })
       gsap.set(pills, { '--counter-turn': '0deg', willChange: 'transform' })
-      gsap.set(briefs, { clipPath: 'inset(0 100% 0 0)', willChange: 'clip-path' })
+      if (isMobileLayout) {
+        /* On phones the two editorial blocks are separated by the orbit.
+           They must each wait for their own arrival in the reading area;
+           revealing both at the section's entrance makes the right-side
+           “Building better…” moment happen offscreen. */
+        gsap.set(mobileEditorialBlocks, { clipPath: 'inset(0 0 100% 0)', willChange: 'clip-path' })
+      } else {
+        gsap.set(briefs, { clipPath: 'inset(0 100% 0 0)', willChange: 'clip-path' })
+      }
 
       let isInReadingArea = false
       let isInteractionPaused = false
@@ -951,25 +964,46 @@ function useDesignPrinciplesMotion(sectionRef, orbitMotionRef) {
         onLeaveBack: pauseOrbit,
       })
 
-      const briefReveal = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } })
-      briefReveal.to(briefs, { clipPath: 'inset(0 0% 0 0)', duration: .85, stagger: .14 })
+      const mobileBlockReveals = isMobileLayout
+        ? mobileEditorialBlocks.map((block) => gsap.to(block, {
+          clipPath: 'inset(0 0 0% 0)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: block,
+            /* Each block starts only as it reaches the reader, including the
+               right statement after the orbit. No opacity is involved. */
+            start: 'top 84%',
+            end: 'top 61%',
+            scrub: .35,
+            invalidateOnRefresh: true,
+          },
+        }))
+        : []
 
-      const briefTrigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top 72%',
-        onEnter: () => briefReveal.play(),
-        onEnterBack: () => briefReveal.play(),
-        onLeaveBack: () => briefReveal.reverse(),
-      })
+      const briefReveal = isMobileLayout
+        ? null
+        : gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } })
+      if (briefReveal) briefReveal.to(briefs, { clipPath: 'inset(0 0% 0 0)', duration: .85, stagger: .14 })
+
+      const briefTrigger = isMobileLayout
+        ? null
+        : ScrollTrigger.create({
+          trigger: section,
+          start: 'top 72%',
+          onEnter: () => briefReveal.play(),
+          onEnterBack: () => briefReveal.play(),
+          onLeaveBack: () => briefReveal.reverse(),
+        })
 
       return () => {
         orbitMotionRef.current = null
         trigger.kill()
-        briefTrigger.kill()
+        briefTrigger?.kill()
+        mobileBlockReveals.forEach((reveal) => reveal.kill())
         motion?.kill()
         pause?.kill()
-        briefReveal.kill()
-        gsap.set([rotor, ...pills, ...briefs], { clearProps: 'transform,clipPath,willChange' })
+        briefReveal?.kill()
+        gsap.set([rotor, ...pills, ...briefs, ...mobileEditorialBlocks], { clearProps: 'transform,clipPath,willChange' })
         pills.forEach((pill) => pill.style.removeProperty('--counter-turn'))
       }
     })
