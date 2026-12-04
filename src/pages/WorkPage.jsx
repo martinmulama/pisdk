@@ -800,12 +800,16 @@ function useConsultationMobileReveal(sectionRef) {
         const copy = service.querySelector(':scope > p')
         if (!circle || !copy) return null
 
-        /* Keep the static document-flow state fully legible. A production
-           browser can restore scroll position before it has settled its
-           mobile viewport; setting the collapsed state up front would leave
-           this important content invisible if a refresh were delayed. The
-           reveal only assumes its compact starting point as the row itself
-           crosses into the reading zone. */
+        /* Keep the circular service marker in its safe, fully visible
+           document-flow state. The explanation, however, begins masked just
+           like Home's “What we do” rows, so it arrives with its circle rather
+           than pre-existing in the green field. */
+        gsap.set(copy, {
+          x: 14,
+          clipPath: 'inset(0% 100% 0% 0%)',
+          force3D: true,
+        })
+
         const reveal = gsap.timeline({
           paused: true,
           defaults: { ease: 'none' },
