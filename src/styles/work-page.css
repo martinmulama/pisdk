@@ -169,6 +169,23 @@ body:has(.work-page-shell),
   .work-page-shell .support-cause__canvas {
     padding-right: clamp(2rem, 3.5cqi, 4rem);
   }
+
+  /* Detail stories are full-viewport reading modes. Their fixed layer must
+     sit above the hero-owned rail rather than inherit the carousel's lower
+     stacking level, otherwise the navigation visually crops the story. */
+  .work-page-shell:has(.deconstruction-detail.is-open) .deconstruction-carousel {
+    z-index: 11;
+  }
+
+  .work-page-shell:has(.deconstruction-detail.is-open) .work-page-hero .desktop-nav {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .deconstruction-detail__masthead,
+  .deconstruction-detail__canvas {
+    width: min(100%, 112rem);
+  }
 }
 
 @media (max-width: 1100px) {

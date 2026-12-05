@@ -713,6 +713,18 @@ h1 {
 .impact-completed-pilot__gallery figure:nth-child(2) img { object-position: 53% 48%; }
 .impact-completed-pilot__gallery figure:nth-child(3) img { object-position: 50% 50%; }
 
+  /* At enlarged browser zoom, the viewport becomes comparatively short.
+     Give the masked gallery field a little more vertical room so its central
+     Kianda image remains a complete circle before the braces take over. */
+  @media (max-height: 660px) {
+    .impact-completed-pilot__gallery {
+      top: 32%;
+      bottom: 2%;
+    }
+
+    .impact-completed-pilot__gallery figure:nth-child(2) { bottom: 7%; }
+  }
+
   .impact-completed-pilot__title {
     position: absolute;
     z-index: 1;

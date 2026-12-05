@@ -141,7 +141,10 @@
 
   .intro {
     position: absolute;
-    top: clamp(5.5rem, 13.1svh, 10.25rem);
+    /* Keep the mission close to the lock-up on short desktop viewports
+       (including common 125–150% browser zoom) without crowding the
+       regular-height hero composition. */
+    top: clamp(4.75rem, 11.6svh, 9rem);
     left: var(--hero-copy-left);
     width: min(54%, calc(100% - var(--hero-copy-left) - clamp(11rem, 16cqi, 19rem)));
   }
