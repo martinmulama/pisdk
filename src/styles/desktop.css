@@ -653,9 +653,12 @@ h1 {
   position: absolute;
   z-index: 0;
   top: 37%;
-  right: 34.5%;
+  /* Use the available content canvas for a calm three-image composition.
+     The reading titles stay above it, while the circles have enough room to
+     form a clear diagonal without touching. */
+  right: 7%;
   bottom: 4%;
-  left: 13.5%;
+  left: 7%;
   display: block;
   overflow: visible;
   pointer-events: none;
@@ -675,8 +678,11 @@ h1 {
 .impact-completed-pilot__gallery figure:nth-child(1) {
   --kianda-gallery-ring: #f5a269;
   z-index: 2;
-  top: 3%;
-  left: 0;
+  /* The larger of the two supporting circles rises to the smallest image's
+     one-o'clock, keeping both of them to the right of the main rebuild. */
+  top: 4%;
+  bottom: auto;
+  left: 47%;
   width: clamp(11.5rem, 15.5cqi, 18rem);
   aspect-ratio: 1;
 }
@@ -684,20 +690,21 @@ h1 {
 .impact-completed-pilot__gallery figure:nth-child(2) {
   --kianda-gallery-ring: #a9be8e;
   z-index: 1;
+  /* Keep the main rebuild at the original visual level, shifted into the
+     left half of the gallery so it becomes the clear central anchor. */
+  top: auto;
   bottom: 12%;
-  /* This matches the compact brace pair's 42.5% page-axis rather than
-     simply centring within the narrower gallery field. */
-  left: 55.77%;
+  left: 5%;
   width: clamp(20rem, 27cqi, 31rem);
   aspect-ratio: 1;
-  transform: translateX(-50%);
+  transform: none;
 }
 
 .impact-completed-pilot__gallery figure:nth-child(3) {
   --kianda-gallery-ring: #f5a269;
   z-index: 3;
-  right: 0;
-  bottom: 0;
+  right: 40%;
+  bottom: 5%;
   width: clamp(9rem, 10.5cqi, 12rem);
   aspect-ratio: 1;
 }
@@ -721,6 +728,8 @@ h1 {
       top: 32%;
       bottom: 2%;
     }
+
+    .impact-completed-pilot__gallery figure:nth-child(1) { top: 6%; }
 
     .impact-completed-pilot__gallery figure:nth-child(2) { bottom: 7%; }
   }

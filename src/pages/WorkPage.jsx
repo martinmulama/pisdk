@@ -1019,22 +1019,26 @@ export default function WorkPage() {
   useConsultationMobileReveal(pageRef)
   useDesignPrinciplesMotion(pageRef, orbitMotionRef)
 
-  /* On a production phone load, browser chrome and web-font metrics often
-     settle a beat after the first ScrollTrigger measurement. Refresh only
-     after two rendered frames so the mobile consultation rows are evaluated
-     at their real viewport positions instead of remaining at their compact
-     animation starting state. This mirrors Home's established lifecycle. */
+  /* Zoom, browser chrome, and web-font metrics can settle after the first
+     ScrollTrigger measurement. Recreate matchMedia scenes after the viewport
+     is stable, then refresh triggers, so switching zoom levels never leaves
+     a desktop pin, mobile reveal, or orbit using stale geometry. */
   useEffect(() => {
     let firstFrame = 0
     let settledFrame = 0
+    let settleTimer = 0
 
     const refreshAfterLayout = () => {
       cancelAnimationFrame(firstFrame)
       cancelAnimationFrame(settledFrame)
+      window.clearTimeout(settleTimer)
       firstFrame = requestAnimationFrame(() => {
         settledFrame = requestAnimationFrame(() => {
-          ScrollTrigger.refresh()
-          ScrollTrigger.update()
+          settleTimer = window.setTimeout(() => {
+            gsap.matchMediaRefresh()
+            ScrollTrigger.refresh()
+            ScrollTrigger.update()
+          }, 120)
         })
       })
     }
@@ -1049,6 +1053,7 @@ export default function WorkPage() {
     return () => {
       cancelAnimationFrame(firstFrame)
       cancelAnimationFrame(settledFrame)
+      window.clearTimeout(settleTimer)
       window.removeEventListener('resize', refreshAfterLayout)
       window.removeEventListener('orientationchange', refreshAfterLayout)
       viewport?.removeEventListener('resize', refreshAfterLayout)

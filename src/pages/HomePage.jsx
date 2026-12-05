@@ -640,17 +640,26 @@ export default function HomePage() {
   useEffect(() => {
     if (!isPreloaderDone) return undefined
 
-    // Fullscreen, browser chrome changes, and device rotation can alter both
+    // Zoom, fullscreen, browser chrome changes, and rotation can alter both
     // viewport units and the measured positions used by the scroll-scrubbed
-    // handoffs. Refresh only after the viewport has settled for two frames so
-    // every section recalculates from one stable coordinate system.
+    // handoffs. A ScrollTrigger refresh alone does not rebuild gsap.matchMedia
+    // contexts that have cached geometry, so recreate those contexts after the
+    // viewport settles, then measure every trigger from the new layout.
     let firstFrame = 0
     let settledFrame = 0
+    let settleTimer = 0
     const refreshAfterViewportChange = () => {
       cancelAnimationFrame(firstFrame)
       cancelAnimationFrame(settledFrame)
+      window.clearTimeout(settleTimer)
       firstFrame = requestAnimationFrame(() => {
-        settledFrame = requestAnimationFrame(() => ScrollTrigger.refresh())
+        settledFrame = requestAnimationFrame(() => {
+          settleTimer = window.setTimeout(() => {
+            gsap.matchMediaRefresh()
+            ScrollTrigger.refresh()
+            ScrollTrigger.update()
+          }, 120)
+        })
       })
     }
 
@@ -665,6 +674,7 @@ export default function HomePage() {
     return () => {
       cancelAnimationFrame(firstFrame)
       cancelAnimationFrame(settledFrame)
+      window.clearTimeout(settleTimer)
       window.removeEventListener('resize', refreshAfterViewportChange)
       window.removeEventListener('orientationchange', refreshAfterViewportChange)
       document.removeEventListener('fullscreenchange', refreshAfterViewportChange)
